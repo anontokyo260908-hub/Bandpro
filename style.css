@@ -929,21 +929,25 @@ h2 {
   letter-spacing: 0.01em;
 }
 
+/* 轮播舞台铺满版心，播放器在中间居中；
+   左右按钮放在播放器两侧的空白处（版心之内、播放器之外）。
+   --live-nav-size 同时给按钮和定位计算用 */
+.live-stage {
+  --live-nav-size: clamp(40px, 5vh, 54px);
+  position: relative;
+  width: 100%;
+}
+
 /* 16:9 容器。
    width 用 min(1100px, 100%, 100vh)：
    100vh 是让高度不超过 56vh 的上限（100vh × 9/16 ≈ 56vh），
    加上标题区、来源标注和 padding，整块仍在 100vh 内，不会撑破吸附布局。
    背景放一张封面图：iframe 加载成功会盖住它，
    万一嵌入失败，至少还能看到封面而不是一片黑 */
-.live-stage {
-  position: relative;
-  width: min(1100px, 100%, 100vh);
-}
-
-/* 视口只负责裁切，视频轨道整体横向位移实现切换 */
 .live-viewport {
   position: relative;
-  width: 100%;
+  width: min(1100px, 100%, 100vh);
+  margin-inline: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background-color: #000000;
@@ -977,8 +981,9 @@ h2 {
   border: 0;
 }
 
-/* 左右切换按钮：浮在画面两侧，不额外占用版心宽度，
-   所以 Live 板块的高度和原来单个播放器时一致，吸附布局不受影响 */
+/* 左右切换按钮：圆形、平时透明，悬停填充主题黄。
+   位置落在播放器左右两侧的空白里，即「版心之内、播放器之外」；
+   屏幕窄到没有侧边空白时（max() 兜底）自动退回画面边缘，避免跑出屏幕 */
 .live-nav {
   position: absolute;
   top: 50%;
@@ -986,29 +991,42 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(34px, 4.6vh, 48px);
-  height: clamp(34px, 4.6vh, 48px);
+  width: var(--live-nav-size);
+  height: var(--live-nav-size);
   padding: 0;
-  border: 2px solid #fff500;
-  border-radius: 0;
-  background-color: rgba(0, 0, 0, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background-color: transparent;
   color: #ffffff;
   cursor: pointer;
   transform: translateY(-50%);
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, transform 0.25s ease;
 }
 
+/* 位置：先取「按钮中心离页面边缘 = 2 × 页面边距」的位置
+   （页面边距是 .snap-section 的 padding-inline: 5%，
+     换算到舞台宽度就是 5.5556% = 1 个边距，所以中心线是 5.5556%；
+     按钮中心再减去半个按钮宽度就是 left）。
+   如果这个位置会压到播放器（窄屏），就退回播放器外侧 6px 处；
+   连外侧空间都没有时，退到画面边缘以内 6px，避免跑出屏幕。 */
 .live-nav--prev {
-  left: clamp(8px, 1.4vh, 18px);
+  left: max(6px, min(
+    calc(5.5556% - var(--live-nav-size) / 2),
+    calc((100% - min(1100px, 100%, 100vh)) / 2 - var(--live-nav-size) - 1.4vh)
+  ));
 }
 
 .live-nav--next {
-  right: clamp(8px, 1.4vh, 18px);
+  right: max(6px, min(
+    calc(5.5556% - var(--live-nav-size) / 2),
+    calc((100% - min(1100px, 100%, 100vh)) / 2 - var(--live-nav-size) - 1.4vh)
+  ));
 }
 
 .live-nav svg {
-  width: 54%;
-  height: 54%;
+  width: 44%;
+  height: 44%;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
@@ -1019,16 +1037,18 @@ h2 {
 .live-nav:hover,
 .live-nav:focus-visible {
   background-color: #fff500;
+  border-color: #fff500;
   color: #000000;
+  transform: translateY(-50%) scale(1.04);
 }
 
 .live-nav:focus-visible {
   outline: 2px solid #ffffff;
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .live-nav:active {
-  transform: translateY(-50%) scale(0.94);
+  transform: translateY(-50%) scale(0.95);
 }
 
 /* 系统开启「减少动态效果」时直接切屏，不做滑动动画 */
@@ -1356,8 +1376,9 @@ footer p {
     box-shadow: -14px 0 0 #fff500;
   }
 
-  .live-head,
-  .live-stage {
+  /* 轮播舞台要占满版心，按钮才能落在播放器外侧；
+     播放器本身已由 .live-viewport 的 min(1100px, 100%, 100vh) 控制宽度 */
+  .live-head {
     width: 100%;
     max-width: 100vh;
   }
