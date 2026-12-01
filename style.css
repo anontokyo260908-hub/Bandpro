@@ -130,13 +130,13 @@ h2 {
   background-color: #fff500;
   z-index: -1;
   transform: scaleX(0);
-  transition: transform 1.15s cubic-bezier(0.16, 0.84, 0.24, 1);
+  transition: transform 2s cubic-bezier(0.16, 0.84, 0.24, 1);
   will-change: transform;
 }
 
 .title-line--left::after {
   left: calc(-5vw - 1.6rem);
-  right: -0.32em;
+  right: 0;
   transform-origin: left center;
 }
 
@@ -146,7 +146,7 @@ h2 {
 
 .title-line--right::after {
   right: calc(-5vw - 1.6rem);
-  left: -0.32em;
+  left: 0;
   transform-origin: right center;
 }
 
@@ -1457,8 +1457,13 @@ footer p {
 
   /* 成员卡高度由 main.js 按可用宽度自适应，这里不再写死 */
 
+  /* 手机上标题回到文档流并左对齐；保留定位上下文，
+     否则 .title-line::after 会以整个板块为基准，黄线会跑到板块底部 */
   .live-section h2 {
-    position: static;
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: flex-start;
     margin-bottom: 4vh;
   }
 
