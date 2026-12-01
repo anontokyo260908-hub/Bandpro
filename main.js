@@ -210,16 +210,31 @@
       return membersWrap.classList.contains('is-carousel');
     };
 
-    // 静态排布下全部卡片需要多宽，和容器可用宽度比较
-    var membersFitAll = function () {
-      if (!memberCount) return true;
-      var cardW = memberCards[0].offsetWidth || 0;
+    // 卡片尺寸自适应：
+    // 先按可用宽度算出「刚好放下一排」需要的卡片高度，
+    // 和偏好的最大高度取小；只要还没低于最小可读高度，就保持静态横排。
+    // 缩到最小仍然放不下时才切成轮播。
+    var memberPlan = function () {
+      var preferred = Math.max(340, Math.min(660, window.innerHeight * 0.6));
+      var minH = Math.max(300, Math.min(412, window.innerHeight * 0.34));
+
+      if (!memberCount) return { carousel: false, height: preferred };
+
       var cs = getComputedStyle(membersWrap);
       var gap = parseFloat(cs.columnGap) || 0;
       var padL = parseFloat(cs.paddingLeft) || 0;
       var padR = parseFloat(cs.paddingRight) || 0;
-      var needed = memberCount * cardW + (memberCount - 1) * gap + padL + padR;
-      return needed <= membersWrap.clientWidth + 1;
+      var avail = membersWrap.clientWidth - padL - padR - gap * (memberCount - 1);
+      var cardW = avail / memberCount;
+
+      if (!(cardW > 0)) return { carousel: true, height: preferred };
+
+      // 图片比例 242:680，高度 = 宽度 / (242/680)
+      var fitH = cardW * (680 / 242);
+      var h = Math.min(fitH, preferred);
+
+      if (h >= minH) return { carousel: false, height: h };
+      return { carousel: true, height: preferred };
     };
 
     var resetMemberStyles = function () {
@@ -297,12 +312,15 @@
     };
 
     var applyMembersMode = function () {
-      var fits = membersFitAll();
-      var useCarousel = !fits && memberCount > 1;
+      var plan = memberPlan();
 
-      membersWrap.classList.toggle('is-carousel', useCarousel);
+      if (memberCount) {
+        membersWrap.style.setProperty('--member-h', plan.height.toFixed(1) + 'px');
+      }
 
-      if (useCarousel) {
+      membersWrap.classList.toggle('is-carousel', plan.carousel);
+
+      if (plan.carousel) {
         layoutMembers();
         startMemberAuto();
       } else {
@@ -559,6 +577,11 @@
 
       discography.addEventListener('wheel', function (e) {
         if (isOpen()) return;
+
+        // 竖向列表（窄屏）交给浏览器原生滚动：自己接管滚轮再逐帧写 scrollTop，
+        // 会和惯性滚动、吸附互相打架，表现就是一卡一卡
+        if (isVertical()) return;
+
         if (Math.abs(discography.getBoundingClientRect().top) > 10) return;
 
         var max = maxScroll();

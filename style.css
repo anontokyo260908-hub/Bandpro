@@ -436,15 +436,16 @@ h2 {
 /* 成员区：宽屏放得下全部卡片时是静态横排；
    放不下时 main.js 给容器加 .is-carousel，
    切成「主卡居中 + 两侧后退变暗」的自动轮播（每 6s 换一张）。
-   容器高度 = 卡片高度 + 偶数卡下移的 7vh */
+   卡片高度由 main.js 按可用宽度自适应计算（写到 --member-h），
+   只有缩到最小尺寸仍放不下时才切成轮播。
+   横向间距用 clamp：宽屏略大、窄屏收紧，外边距始终是板块的 5% */
 .members-wrap {
   --member-h: clamp(340px, 60vh, 660px);
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 4vw;
+  gap: clamp(14px, 2.4vw, 56px);
   height: calc(var(--member-h) + 7vh);
-  padding-inline: 5vw;
   overflow: hidden;
 }
 
@@ -1387,6 +1388,7 @@ footer p {
 
   /* 手机上专辑保持竖向列表，但收进 Discography 这一屏里：
      容器自己滚动（flex:1 + min-height:0），页面仍然是整屏吸附。
+     不加 scroll-snap：竖向逐张吸附会有一顿一顿的感觉，交给原生滚动更顺。
      滚到列表两端时允许继续带动整页，不会卡住 */
   .album-carousel {
     flex: 1;
@@ -1399,15 +1401,11 @@ footer p {
     overflow-y: auto;
     gap: 1.5rem;
     scrollbar-width: none;
-    scroll-snap-type: y proximity;
+    -webkit-overflow-scrolling: touch;
   }
 
   .album-carousel::-webkit-scrollbar {
     display: none;
-  }
-
-  .album-item {
-    scroll-snap-align: center;
   }
 
   .album-item:nth-child(even) {
@@ -1450,9 +1448,7 @@ footer p {
     padding-bottom: 10vh;
   }
 
-  .members-wrap {
-    --member-h: 42vh;
-  }
+  /* 成员卡高度由 main.js 按可用宽度自适应，这里不再写死 */
 
   .live-section h2 {
     position: static;
