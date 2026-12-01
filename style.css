@@ -433,26 +433,19 @@ h2 {
   z-index: -1;
 }
 
-/* 成员条：所有卡片统一尺寸（宽高由图片比例 242:680 决定），
-   整体是一条比一屏更长的横向画廊，超出屏幕就横向滑动。
-   容器高度 = 卡片高度 + 偶数卡下移的 7vh，否则横向滚动会把下半截裁掉 */
+/* 成员区：宽屏放得下全部卡片时是静态横排；
+   放不下时 main.js 给容器加 .is-carousel，
+   切成「主卡居中 + 两侧后退变暗」的自动轮播（每 6s 换一张）。
+   容器高度 = 卡片高度 + 偶数卡下移的 7vh */
 .members-wrap {
   --member-h: clamp(340px, 60vh, 660px);
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 5vw;
+  gap: 4vw;
   height: calc(var(--member-h) + 7vh);
   padding-inline: 5vw;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: 5vw;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.members-wrap::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
 }
 
 .member-card {
@@ -460,11 +453,35 @@ h2 {
   flex: 0 0 auto;
   height: var(--member-h);
   aspect-ratio: 242 / 680;
-  scroll-snap-align: start;
 }
 
 .member-card:nth-child(even) {
   margin-top: 7vh;
+}
+
+/* ---------- 轮播模式（JS 切换） ---------- */
+
+.members-wrap.is-carousel .member-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  margin-top: 0;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.7s ease, filter 0.7s ease;
+  will-change: transform, opacity, filter;
+}
+
+.members-wrap.is-carousel .member-card.is-center {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .members-wrap.is-carousel .member-card {
+    transition: none;
+  }
 }
 
 .card-bg-yellow {
@@ -1368,12 +1385,34 @@ footer p {
     padding-block: 10vh 4vh;
   }
 
-  /* 手机上专辑保持横向滑动（和桌面一致），
-     这样 Discography 能压进一屏，也符合「海报横向滑」的预期 */
+  /* 手机上专辑保持竖向列表，但收进 Discography 这一屏里：
+     容器自己滚动（flex:1 + min-height:0），页面仍然是整屏吸附。
+     滚到列表两端时允许继续带动整页，不会卡住 */
   .album-carousel {
-    flex: 0 0 auto;
-    margin-top: 6vh;
-    gap: 1.6rem;
+    flex: 1;
+    min-height: 0;
+    margin-top: 2vh;
+    padding-block: 1rem;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 1.5rem;
+    scrollbar-width: none;
+    scroll-snap-type: y proximity;
+  }
+
+  .album-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .album-item {
+    scroll-snap-align: center;
+  }
+
+  .album-item:nth-child(even) {
+    margin-top: 0;
+    margin-left: 16%;
   }
 
   /* 轮播舞台要占满版心，按钮才能落在播放器外侧；

@@ -1,9 +1,10 @@
 /* Berlin Psycho Nurses — 交互脚本
  * 1. 导航：宽度放不下时收起为右侧列表图标
  * 2. Live：三个 B 站视频左右轮播，按钮切屏时同步标题 / 来源，并只保留当前 iframe
- * 3. Discography：滚轮驱动专辑滚动（宽屏横向 / 窄屏纵向），滚到最后一张才放行到下一板块
- * 4. 黑胶播放器：打开 / 关闭 / 播放暂停（按钮 + 点唱片）/ 键盘
- * 5. 吸附：按内容实际高度决定是否启用 scroll-snap
+ * 3. Members：宽屏放得下全部卡片时静态横排，放不下时切成主卡居中的自动轮播
+ * 4. Discography：滚轮驱动专辑滚动（宽屏横向 / 窄屏纵向），滚到最后一张才放行到下一板块
+ * 5. 黑胶播放器：打开 / 关闭 / 播放暂停（按钮 + 点唱片）/ 键盘
+ * 6. 吸附：按内容实际高度决定是否启用 scroll-snap
  */
 (function () {
   'use strict';
@@ -182,6 +183,178 @@
 
       // 首屏已在 HTML 里写好 src，这里同步一次状态即可
       showSlide(0);
+    }
+  }
+
+  /* ================= Members：放不下 5 张时切成轮播 ================= */
+  /* 宽屏一排放得下全部卡片 → 保持原来的静态横排；
+     放不下（手机、普通笔记本）→ 主唱居中，其余卡片退到后面、缩小变暗，
+     每 6 秒自动换一张。鼠标移上去暂停，点两侧卡片可以直接切到那张。 */
+
+  var membersSection = document.getElementById('members');
+  var membersWrap = membersSection
+    ? membersSection.querySelector('.members-wrap')
+    : null;
+
+  if (membersWrap) {
+    var memberCards = Array.prototype.slice.call(
+      membersWrap.querySelectorAll('.member-card')
+    );
+    var memberCount = memberCards.length;
+    var memberIndex = memberCount > 2 ? 2 : 0; // 初始居中：主唱 Yifu
+    var memberTimer = null;
+    var memberInView = true;
+    var memberReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var memberIsCarousel = function () {
+      return membersWrap.classList.contains('is-carousel');
+    };
+
+    // 静态排布下全部卡片需要多宽，和容器可用宽度比较
+    var membersFitAll = function () {
+      if (!memberCount) return true;
+      var cardW = memberCards[0].offsetWidth || 0;
+      var cs = getComputedStyle(membersWrap);
+      var gap = parseFloat(cs.columnGap) || 0;
+      var padL = parseFloat(cs.paddingLeft) || 0;
+      var padR = parseFloat(cs.paddingRight) || 0;
+      var needed = memberCount * cardW + (memberCount - 1) * gap + padL + padR;
+      return needed <= membersWrap.clientWidth + 1;
+    };
+
+    var resetMemberStyles = function () {
+      memberCards.forEach(function (card) {
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.filter = '';
+        card.style.zIndex = '';
+        card.classList.remove('is-center');
+        card.removeAttribute('tabindex');
+        card.removeAttribute('role');
+        card.removeAttribute('aria-label');
+      });
+    };
+
+    var layoutMembers = function () {
+      if (!memberCount) return;
+
+      var cardW = memberCards[0].offsetWidth || 1;
+      var spacing = cardW * 0.85;
+      var half = memberCount / 2;
+
+      memberCards.forEach(function (card, i) {
+        var d = i - memberIndex;
+        // 取环形上最近的一侧，保证 5 张卡始终围绕中心排开
+        if (d > half) d -= memberCount;
+        if (d < -half) d += memberCount;
+
+        var abs = Math.abs(d);
+        var scale = abs === 0 ? 1 : Math.max(0.62, 1 - abs * 0.14);
+        var x = d * spacing;
+        var y = abs * cardW * 0.1;
+        // 白底上不能用 opacity 压暗（会发白），用 brightness 才是「变暗」
+        var brightness = abs === 0 ? 1 : (abs === 1 ? 0.62 : 0.46);
+
+        card.style.transform =
+          'translate(-50%, -50%) translate(' + x.toFixed(1) + 'px, ' +
+          y.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+        card.style.filter = 'brightness(' + brightness + ')';
+        card.style.zIndex = String(20 - abs);
+        card.classList.toggle('is-center', abs === 0);
+
+        var portrait = card.querySelector('.card-portrait');
+        var label = portrait ? portrait.alt : '';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute(
+          'aria-label',
+          (abs === 0 ? '当前成员：' : '切换到：') + label
+        );
+      });
+    };
+
+    var stopMemberAuto = function () {
+      if (memberTimer !== null) {
+        clearInterval(memberTimer);
+        memberTimer = null;
+      }
+    };
+
+    var startMemberAuto = function () {
+      stopMemberAuto();
+      if (memberReduce || !memberIsCarousel() || !memberInView) return;
+      memberTimer = setInterval(function () {
+        memberIndex = (memberIndex + 1) % memberCount;
+        layoutMembers();
+      }, 6000);
+    };
+
+    var selectMember = function (i) {
+      if (!memberIsCarousel()) return;
+      memberIndex = ((i % memberCount) + memberCount) % memberCount;
+      layoutMembers();
+      startMemberAuto();
+    };
+
+    var applyMembersMode = function () {
+      var fits = membersFitAll();
+      var useCarousel = !fits && memberCount > 1;
+
+      membersWrap.classList.toggle('is-carousel', useCarousel);
+
+      if (useCarousel) {
+        layoutMembers();
+        startMemberAuto();
+      } else {
+        stopMemberAuto();
+        resetMemberStyles();
+      }
+    };
+
+    memberCards.forEach(function (card, i) {
+      card.addEventListener('click', function () {
+        selectMember(i);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+          e.preventDefault();
+          selectMember(i);
+        }
+      });
+    });
+
+    membersWrap.addEventListener('mouseenter', stopMemberAuto);
+    membersWrap.addEventListener('mouseleave', startMemberAuto);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        memberInView = entries[0].isIntersecting;
+        if (memberInView) startMemberAuto();
+        else stopMemberAuto();
+      }, { threshold: 0.35 }).observe(membersSection);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopMemberAuto();
+      else startMemberAuto();
+    });
+
+    var memberRaf = null;
+    var scheduleMembers = function () {
+      if (memberRaf !== null) return;
+      memberRaf = requestAnimationFrame(function () {
+        memberRaf = null;
+        applyMembersMode();
+      });
+    };
+
+    applyMembersMode();
+    window.addEventListener('resize', scheduleMembers);
+    window.addEventListener('orientationchange', scheduleMembers);
+    window.addEventListener('load', scheduleMembers);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleMembers);
     }
   }
 
