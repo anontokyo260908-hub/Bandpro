@@ -433,19 +433,34 @@ h2 {
   z-index: -1;
 }
 
+/* 成员条：所有卡片统一尺寸（宽高由图片比例 242:680 决定），
+   整体是一条比一屏更长的横向画廊，超出屏幕就横向滑动。
+   容器高度 = 卡片高度 + 偶数卡下移的 7vh，否则横向滚动会把下半截裁掉 */
 .members-wrap {
+  --member-h: clamp(340px, 60vh, 660px);
   display: flex;
   align-items: flex-start;
   gap: 5vw;
-  height: 32vw;
-  padding-left: 5vw;
+  height: calc(var(--member-h) + 7vh);
+  padding-inline: 5vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 5vw;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.members-wrap::-webkit-scrollbar {
+  display: none;
 }
 
 .member-card {
   position: relative;
   flex: 0 0 auto;
-  height: 100%;
+  height: var(--member-h);
   aspect-ratio: 242 / 680;
+  scroll-snap-align: start;
 }
 
 .member-card:nth-child(even) {
@@ -1353,27 +1368,12 @@ footer p {
     padding-block: 10vh 4vh;
   }
 
+  /* 手机上专辑保持横向滑动（和桌面一致），
+     这样 Discography 能压进一屏，也符合「海报横向滑」的预期 */
   .album-carousel {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-    margin-top: 2vh;
-    padding-block: 1rem;
-    flex-direction: column;
-    align-items: center;
-    overflow-x: hidden;
-    overflow-y: auto;
-    gap: 1.5rem;
-  }
-
-  .album-item:nth-child(even) {
-    margin-top: 0;
-    margin-left: 16%;
-  }
-
-  .album-item:hover img {
-    transform: translateX(12px);
-    box-shadow: -14px 0 0 #fff500;
+    flex: 0 0 auto;
+    margin-top: 6vh;
+    gap: 1.6rem;
   }
 
   /* 轮播舞台要占满版心，按钮才能落在播放器外侧；
@@ -1412,13 +1412,7 @@ footer p {
   }
 
   .members-wrap {
-    height: auto;
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-
-  .member-card {
-    height: 42vh;
+    --member-h: 42vh;
   }
 
   .live-section h2 {
