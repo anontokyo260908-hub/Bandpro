@@ -111,6 +111,56 @@ h2 {
   line-height: 1;
 }
 
+/* ---------- 标题黄色衬线 ----------
+   靠左的标题：从最后一个字的右边缘一直伸到页面左边界（甚至更外），无视版心边距；
+   靠右的标题：从第一个字的左边缘一直伸到页面右边界。
+   进入板块时，线从页面边缘向里长出来，缓停在字上。 */
+.title-line {
+  position: relative;
+  width: fit-content;
+  /* 让 z-index:-1 的衬线只退到文字后面，而不是退到板块背景后面 */
+  isolation: isolate;
+}
+
+.title-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0.06em;
+  height: 8px;
+  background-color: #fff500;
+  z-index: -1;
+  transform: scaleX(0);
+  transition: transform 1.15s cubic-bezier(0.16, 0.84, 0.24, 1);
+  will-change: transform;
+}
+
+.title-line--left::after {
+  left: calc(-5vw - 1.6rem);
+  right: -0.32em;
+  transform-origin: left center;
+}
+
+.title-line--right {
+  margin-left: auto;
+}
+
+.title-line--right::after {
+  right: calc(-5vw - 1.6rem);
+  left: -0.32em;
+  transform-origin: right center;
+}
+
+.title-line.is-inview::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-line::after {
+    transition: none;
+    transform: scaleX(1);
+  }
+}
+
 /* ---------- 导航 ---------- */
 
 .site-header {
@@ -349,17 +399,6 @@ h2 {
   z-index: 100;
 }
 
-.profile-main-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: -0.35em;
-  bottom: 0.08em;
-  height: 8px;
-  background-color: #fff500;
-  z-index: -1;
-}
-
 .profile-content {
   display: flex;
   align-items: flex-start;
@@ -422,17 +461,6 @@ h2 {
 #members h2 {
   width: fit-content;
   margin-bottom: 6vh;
-}
-
-#members h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: -0.35em;
-  bottom: 0.08em;
-  height: 8px;
-  background-color: #fff500;
-  z-index: -1;
 }
 
 /* 成员区：宽屏放得下全部卡片时是静态横排；
@@ -535,17 +563,6 @@ h2 {
   margin-bottom: 4vh;
 }
 
-#genre h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: -0.35em;
-  bottom: 0.08em;
-  height: 8px;
-  background-color: #fff500;
-  z-index: -1;
-}
-
 .genre-inner {
   position: relative;
   z-index: 2;
@@ -644,17 +661,6 @@ h2 {
   width: fit-content;
   margin-bottom: 6vh;
   z-index: 4;
-}
-
-#discography h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: -0.35em;
-  bottom: 0.08em;
-  height: 8px;
-  background-color: #fff500;
-  z-index: -1;
 }
 
 .album-carousel {
@@ -1145,16 +1151,6 @@ h2 {
   margin-bottom: 6vh;
 }
 
-.gallery-title::after {
-  content: "";
-  position: absolute;
-  bottom: 12px;
-  right: 0;
-  width: 100%;
-  height: 6px;
-  background-color: #fff500;
-}
-
 .gallery-outer {
   overflow-x: auto;
   overflow-y: hidden;
@@ -1209,16 +1205,6 @@ h2 {
 .shows-title {
   text-align: left;
   margin-bottom: 6vh;
-}
-
-.shows-title::after {
-  content: "";
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  width: 100%;
-  height: 6px;
-  background-color: #fff500;
 }
 
 .shows-outer {
