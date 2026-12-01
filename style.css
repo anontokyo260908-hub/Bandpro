@@ -1,0 +1,1428 @@
+@font-face {
+  font-family: 'ABC Oracle';
+  src: url('./fonts/ABCOracleCyrillic-Bold-Trial.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ABC Oracle';
+  src: url('./fonts/ABCOracleCyrillic-Ultra-Trial.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ABC Oracle';
+  src: url('./fonts/ABCOracleCyrillic-Ultra-Trial.otf') format('opentype');
+  font-weight: 950;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ABC Oracle';
+  src: url('./fonts/ABCOracleCyrillic-BlackItalic-Trial.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
+}
+
+:root {
+  --disc: clamp(220px, 40vw, 52vh);
+  --btn: clamp(40px, 5vh, 52px);
+  --player-top: max(88px, 12vh);
+  --nav-toggle: 44px;
+  --album: clamp(120px, 34vw, 36vh);
+  --decor-size: clamp(3.5rem, 14vmin, 15rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+body {
+  font-family: 'ABC Oracle', sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.snap-section {
+  height: 100vh;
+  padding-inline: 5%;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+html.no-snap {
+  scroll-snap-type: none;
+}
+
+html.no-snap .snap-section {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+html.is-measuring .decor,
+html.is-measuring .genre-visual,
+html.is-measuring .record-player {
+  display: none !important;
+}
+
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+h2 {
+  position: relative;
+  font-weight: 950;
+  font-size: clamp(2.2rem, 5vw, 5rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---------- 导航 ---------- */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #000000;
+  z-index: 999;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 5%;
+  padding-block: 8px;
+}
+
+.nav-logo img {
+  height: 56px;
+  width: auto;
+}
+
+.nav-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 2.4rem);
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  font-weight: 900;
+  color: #ffffff;
+  font-size: clamp(0.9rem, 1.6vw, 1.5rem);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 3px;
+  background-color: #fff500;
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--nav-toggle);
+  height: var(--nav-toggle);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  background-color: #fff500;
+  color: #000000;
+  outline: none;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  display: block;
+}
+
+.nav-icon .bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.nav-menu.is-open .bar-1 {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.nav-menu.is-open .bar-2 {
+  opacity: 0;
+}
+
+.nav-menu.is-open .bar-3 {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.main-nav.is-collapsed .nav-toggle {
+  display: flex;
+}
+
+.main-nav.is-collapsed .nav-links {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 200px;
+  padding: 0.4rem 0;
+  background-color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.main-nav.is-collapsed .nav-menu:hover .nav-links,
+.main-nav.is-collapsed .nav-menu:focus-within .nav-links,
+.main-nav.is-collapsed .nav-menu.is-open .nav-links {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.main-nav.is-collapsed .nav-links li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-nav.is-collapsed .nav-links li:last-child {
+  border-bottom: 0;
+}
+
+.main-nav.is-collapsed .nav-links a {
+  display: block;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+}
+
+.main-nav.is-collapsed .nav-links a::after {
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.main-nav.is-collapsed .nav-links a:hover::after,
+.main-nav.is-collapsed .nav-links a:focus-visible::after {
+  width: 3px;
+}
+
+/* ---------- 首屏 ---------- */
+
+#top-banner {
+  background-color: #fff500;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 72px;
+}
+
+#top-banner img {
+  max-width: 82%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+}
+
+/* ---------- 灰色衬字 ---------- */
+
+.decor {
+  position: absolute;
+  font-size: var(--decor-size);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #a7a7a7;
+  opacity: 0.3;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+.decor-left {
+  left: 0;
+  bottom: 6vh;
+  transform-origin: left top;
+  transform: rotate(-90deg);
+}
+
+.decor-right {
+  right: 5%;
+  top: 12vh;
+  transform-origin: right bottom;
+  transform: rotate(-90deg);
+}
+
+/* ---------- Profile ---------- */
+
+#profile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 20vh;
+  padding-bottom: 6vh;
+  z-index: 0;
+}
+
+.profile-main-title {
+  position: absolute;
+  top: 11vh;
+  right: 5%;
+  width: fit-content;
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 4.2rem);
+  white-space: nowrap;
+  z-index: 100;
+}
+
+.profile-main-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -0.35em;
+  bottom: 0.08em;
+  height: 8px;
+  background-color: #fff500;
+  z-index: -1;
+}
+
+.profile-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 7vw;
+}
+
+.profile-img-box {
+  position: relative;
+  width: 36%;
+  flex-shrink: 0;
+}
+
+.profile-img-box::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  background-image: url("./img/dot-border.webp");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: contain;
+  z-index: 1;
+}
+
+.profile-img-box img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+}
+
+.profile-text {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.profile-text h3 {
+  font-weight: 900;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  margin-bottom: 5vh;
+}
+
+.profile-text p {
+  max-width: 720px;
+  margin-bottom: 1.2rem;
+  font-size: clamp(0.9rem, 1.35vw, 1.25rem);
+}
+
+/* ---------- Members ---------- */
+
+#members {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12vh;
+  z-index: 0;
+}
+
+#members h2 {
+  width: fit-content;
+  margin-bottom: 6vh;
+}
+
+#members h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -0.35em;
+  bottom: 0.08em;
+  height: 8px;
+  background-color: #fff500;
+  z-index: -1;
+}
+
+.members-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 5vw;
+  height: 32vw;
+  padding-left: 5vw;
+}
+
+.member-card {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 242 / 680;
+}
+
+.member-card:nth-child(even) {
+  margin-top: 7vh;
+}
+
+.card-bg-yellow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translate(-8px, 8px);
+  transition: transform 0.3s ease;
+  z-index: 0;
+}
+
+.card-portrait {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.member-card:hover .card-portrait {
+  transform: translateY(-10px);
+}
+
+.member-card:hover .card-bg-yellow {
+  transform: translate(-8px, 18px);
+}
+
+/* ---------- Genre ---------- */
+
+#genre {
+  display: flex;
+  flex-direction: column;
+  padding-block: 12vh 6vh;
+  z-index: 0;
+}
+
+#genre h2 {
+  width: fit-content;
+  margin-bottom: 4vh;
+}
+
+#genre h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -0.35em;
+  bottom: 0.08em;
+  height: 8px;
+  background-color: #fff500;
+  z-index: -1;
+}
+
+.genre-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.genre-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding-left: 5%;
+}
+
+.genre-text {
+  max-width: 42%;
+}
+
+.genre-text p {
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.genre-visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.genre-carousel {
+  --circle: max(760px, 115vh);
+  position: absolute;
+  top: 50%;
+  right: calc(var(--circle) * -0.5 + 120px);
+  translate: 0 -50%;
+  width: var(--circle);
+  height: var(--circle);
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: rotate;
+  animation: discSpin 80s linear infinite;
+}
+
+@keyframes discSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.carousel-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  animation: carouselSlide 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.carousel-inner img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@keyframes carouselSlide {
+  0%, 20%   { transform: translateX(0); }
+  25%, 45%  { transform: translateX(-100%); }
+  50%, 70%  { transform: translateX(-200%); }
+  75%, 95%  { transform: translateX(-300%); }
+  100%      { transform: translateX(-300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-inner {
+    animation: none;
+  }
+  .genre-carousel {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Discography ---------- */
+
+#discography {
+  display: flex;
+  flex-direction: column;
+  padding-block: 12vh 6vh;
+  background-color: #ffffff;
+}
+
+#discography h2 {
+  width: fit-content;
+  margin-bottom: 6vh;
+  z-index: 4;
+}
+
+#discography h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -0.35em;
+  bottom: 0.08em;
+  height: 8px;
+  background-color: #fff500;
+  z-index: -1;
+}
+
+.album-carousel {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-top: 8vh;
+  padding-block: 2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.album-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.album-item {
+  flex: 0 0 var(--album);
+  height: var(--album);
+}
+
+.album-item:nth-child(even) {
+  margin-top: 4vh;
+}
+
+.album-item button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.album-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-item:hover img {
+  transform: translateY(-12px);
+  box-shadow: 0 14px 0 #fff500;
+}
+
+/* ---------- 黑胶播放器 ---------- */
+
+.record-player {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.record-player.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.player-close,
+.player-play {
+  position: absolute;
+  top: var(--player-top);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--btn);
+  height: var(--btn);
+  padding: 0;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 6;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.player-close {
+  right: 5%;
+  font-size: 2rem;
+}
+
+.player-close:hover {
+  background-color: #fff500;
+  transform: rotate(90deg);
+}
+
+.player-play {
+  right: calc(5% + var(--btn) + 16px);
+}
+
+.player-play:hover {
+  background-color: #fff500;
+}
+
+.player-play svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  display: block;
+}
+
+.player-play .icon-play {
+  display: none;
+}
+
+.player-play:not(.is-playing) .icon-pause {
+  display: none;
+}
+
+.player-play:not(.is-playing) .icon-play {
+  display: block;
+}
+
+.player-close:focus-visible,
+.player-play:focus-visible,
+.album-item button:focus-visible,
+.record-disc:focus-visible {
+  outline: 3px solid #fff500;
+  outline-offset: 4px;
+}
+
+.album-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+  padding-inline: 5%;
+  padding-top: max(16vh, 110px);
+  transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.92);
+}
+
+.album-content.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.record-disc {
+  position: relative;
+  width: var(--disc);
+  flex-shrink: 0;
+  margin-left: calc(var(--disc) * -0.26);
+  cursor: pointer;
+}
+
+.record-cover {
+  width: 100%;
+  border-radius: 50%;
+  animation: recordSpin 16s linear infinite;
+}
+
+@keyframes recordSpin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.record-player.is-paused .record-cover {
+  animation-play-state: paused;
+}
+
+.record-tonearm {
+  position: absolute;
+  top: calc(var(--disc) * -0.03);
+  right: 0;
+  width: 14px;
+  height: calc(var(--disc) * 0.62);
+  background-color: #b3b3b3;
+  transform-origin: top center;
+  transform: rotate(18deg);
+  transition: transform 0.5s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.record-player.is-paused .record-tonearm {
+  transform: rotate(-14deg);
+}
+
+.record-tonearm::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #8c8c8c;
+}
+
+.record-tonearm::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  background-color: #8c8c8c;
+  border-radius: 50%;
+}
+
+.track-list {
+  max-width: 520px;
+  max-height: calc(var(--disc) * 1.05);
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.track-list::-webkit-scrollbar {
+  display: none;
+}
+
+.track-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 2px solid #000000;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  transition: 0.25s ease;
+  pointer-events: auto;
+}
+
+.track-item:hover {
+  background-color: #fff500;
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 #fff500;
+}
+
+/* ---------- Live ---------- */
+
+.live-section {
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 18vh;
+}
+
+.live-section h2 {
+  position: absolute;
+  top: 12vh;
+  left: 5%;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* 视频标题区：居中，排在播放器上方
+   主标题字号明显大于底部来源标注（来源是 0.7~0.85rem） */
+.live-head {
+  width: min(1100px, 100%, 100vh);
+  margin-bottom: 1.6vh;
+  text-align: center;
+}
+
+.live-title {
+  position: relative;
+  display: inline-block;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+/* 黄色下划线，与全站标题风格统一 */
+.live-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -0.3em;
+  bottom: 0.06em;
+  height: 6px;
+  background-color: #fff500;
+  z-index: -1;
+}
+
+.live-sub {
+  margin-top: 0.6vh;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+  letter-spacing: 0.01em;
+}
+
+/* 16:9 容器。
+   width 用 min(1100px, 100%, 100vh)：
+   100vh 是让高度不超过 56vh 的上限（100vh × 9/16 ≈ 56vh），
+   加上标题区、来源标注和 padding，整块仍在 100vh 内，不会撑破吸附布局。
+   背景放一张封面图：iframe 加载成功会盖住它，
+   万一嵌入失败，至少还能看到封面而不是一片黑 */
+.live-stage {
+  position: relative;
+  width: min(1100px, 100%, 100vh);
+}
+
+/* 视口只负责裁切，视频轨道整体横向位移实现切换 */
+.live-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #000000;
+  background-image: url("https://res.cloudinary.com/nhy8dtin/image/upload/v1791535393/guubv8jvkud8r4peqjzt.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 3 屏并排，translateX(-n × 100%) 切屏 */
+.live-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.65, 0.05, 0.36, 1);
+  will-change: transform;
+}
+
+.live-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  background-color: #000000;
+  background-image: url("https://res.cloudinary.com/nhy8dtin/image/upload/v1791535393/guubv8jvkud8r4peqjzt.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.live-slide iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 左右切换按钮：浮在画面两侧，不额外占用版心宽度，
+   所以 Live 板块的高度和原来单个播放器时一致，吸附布局不受影响 */
+.live-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(34px, 4.6vh, 48px);
+  height: clamp(34px, 4.6vh, 48px);
+  padding: 0;
+  border: 2px solid #fff500;
+  border-radius: 0;
+  background-color: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.live-nav--prev {
+  left: clamp(8px, 1.4vh, 18px);
+}
+
+.live-nav--next {
+  right: clamp(8px, 1.4vh, 18px);
+}
+
+.live-nav svg {
+  width: 54%;
+  height: 54%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.live-nav:hover,
+.live-nav:focus-visible {
+  background-color: #fff500;
+  color: #000000;
+}
+
+.live-nav:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.live-nav:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* 视频来源标注：小字、灰色，点击跳 B 站原页面
+   同时也是嵌入失败时的兜底入口 */
+.live-source {
+  margin-top: 1.6vh;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+  letter-spacing: 0.02em;
+}
+
+.live-source a {
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.live-source a:hover {
+  color: #fff500;
+  border-color: #fff500;
+}
+
+/* 当前视频序号 01 / 03 */
+.live-count {
+  color: #fff500;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.live-sep {
+  margin-inline: 0.5em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery-section {
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  padding-block: 12vh 8vh;
+}
+
+.gallery-inner {
+  width: 100%;
+}
+
+.gallery-title {
+  color: #ffffff;
+  text-align: right;
+  margin-bottom: 6vh;
+}
+
+.gallery-title::after {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  right: 0;
+  width: 100%;
+  height: 6px;
+  background-color: #fff500;
+}
+
+.gallery-outer {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.gallery-outer::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-wrap {
+  display: flex;
+  gap: 2rem;
+}
+
+.gallery-item {
+  flex: 0 0 26vh;
+  height: 42vh;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.gallery-item:nth-child(even) {
+  margin-top: 5vh;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Shows ---------- */
+
+.shows-section {
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding-block: 12vh 8vh;
+}
+
+.shows-inner {
+  width: 100%;
+}
+
+.shows-title {
+  text-align: left;
+  margin-bottom: 6vh;
+}
+
+.shows-title::after {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-color: #fff500;
+}
+
+.shows-outer {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.shows-outer::-webkit-scrollbar {
+  display: none;
+}
+
+.shows-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.shows-item {
+  display: block;
+  flex: 0 0 30vh;
+  padding: 12px;
+  background-color: #fff500;
+  transition: 0.3s ease;
+}
+
+.shows-item:nth-child(even) {
+  margin-top: 4vh;
+}
+
+.shows-item img {
+  width: 100%;
+  height: auto;
+}
+
+.shows-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.show-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 5%;
+  background-color: #ffffff;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 999;
+}
+
+.show-modal:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.show-modal-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  color: #000000;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.modal-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.modal-poster {
+  position: relative;
+}
+
+.modal-poster img {
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-poster::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background-color: #fff500;
+  z-index: -1;
+}
+
+.modal-text h3 {
+  font-weight: 900;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  margin-bottom: 3vh;
+}
+
+.modal-text p {
+  margin-bottom: 0.8rem;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+}
+
+.ticket-info {
+  margin-top: 2rem;
+}
+
+.modal-side-text {
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  color: #eeeeee;
+  font-size: clamp(3rem, 7vw, 8rem);
+  font-weight: 950;
+  letter-spacing: 10px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6vh 5%;
+  background-color: #fff500;
+  scroll-snap-align: end;
+}
+
+footer p {
+  text-align: center;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.4;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 900px) {
+  .genre-visual {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    padding-block: 2vh 0;
+    z-index: auto;
+  }
+
+  .genre-carousel {
+    --circle: min(88vw, 420px);
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    translate: none;
+  }
+
+  #discography {
+    padding-block: 10vh 4vh;
+  }
+
+  .album-carousel {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    margin-top: 2vh;
+    padding-block: 1rem;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 1.5rem;
+  }
+
+  .album-item:nth-child(even) {
+    margin-top: 0;
+    margin-left: 16%;
+  }
+
+  .album-item:hover img {
+    transform: translateX(12px);
+    box-shadow: -14px 0 0 #fff500;
+  }
+
+  .live-head,
+  .live-stage {
+    width: 100%;
+    max-width: 100vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-logo img {
+    height: 36px;
+  }
+
+  .profile-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .profile-img-box {
+    width: 100%;
+  }
+
+  .decor {
+    display: none;
+  }
+
+  .genre-text {
+    max-width: 100%;
+  }
+
+  #members,
+  #discography {
+    padding-bottom: 10vh;
+  }
+
+  .members-wrap {
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .member-card {
+    height: 42vh;
+  }
+
+  .live-section h2 {
+    position: static;
+    margin-bottom: 4vh;
+  }
+
+  .modal-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .modal-side-text {
+    display: none;
+  }
+
+  .album-content {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-top: 16vh;
+  }
+
+  .record-disc {
+    width: min(72vw, 38vh);
+    margin-left: 0;
+  }
+
+  .track-list {
+    max-width: 100%;
+    max-height: 28vh;
+  }
+
+  .player-close,
+  .player-play {
+    --btn: 42px;
+  }
+}
