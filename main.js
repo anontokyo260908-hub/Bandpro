@@ -111,7 +111,12 @@
 
       var clearFrame = function (slide) {
         var frame = slide.querySelector('iframe');
-        if (frame && frame.getAttribute('src')) frame.removeAttribute('src');
+        if (!frame) return;
+        var src = frame.getAttribute('src');
+        if (!src) return;
+        // 第一屏的地址写在 src 里，清空前先记到 data-src，之后才能重新挂载
+        if (!frame.getAttribute('data-src')) frame.setAttribute('data-src', src);
+        frame.removeAttribute('src');
       };
 
       var clearTimer = null;
@@ -169,6 +174,41 @@
         }
       };
 
+      /* 手机/竖屏自适应：
+         当「视频 + 标题」不足页面高度的 60% 时，左右轮播会显得很小，
+         改成三个视频纵向排列、板块内部滚动（和专辑列表一样）；
+         够大时保持左右轮播。 */
+      var liveShouldStack = function () {
+        var contentW = liveSection.clientWidth * 0.9; // 左右各 5% 版心边距
+        var videoW = Math.min(1100, contentW, window.innerHeight);
+        var videoH = videoW * 9 / 16;
+        return (videoH + 90) < window.innerHeight * 0.6;
+      };
+
+      var mountAllFrames = function () {
+        if (clearTimer !== null) {
+          clearTimeout(clearTimer);
+          clearTimer = null;
+        }
+        liveSlides.forEach(function (slide) {
+          slide.removeAttribute('inert');
+          slide.removeAttribute('aria-hidden');
+          mountFrame(slide);
+        });
+      };
+
+      var applyLiveMode = function () {
+        var stack = liveSlides.length > 1 && liveShouldStack();
+        liveSection.classList.toggle('is-stacked', stack);
+
+        if (stack) {
+          liveTrack.style.transform = 'none';
+          mountAllFrames();
+        } else {
+          showSlide(liveIndex);
+        }
+      };
+
       if (livePrev) {
         livePrev.addEventListener('click', function () {
           showSlide(liveIndex - 1);
@@ -181,8 +221,20 @@
         });
       }
 
+      var liveRaf = null;
+      var scheduleLiveMode = function () {
+        if (liveRaf !== null) return;
+        liveRaf = requestAnimationFrame(function () {
+          liveRaf = null;
+          applyLiveMode();
+        });
+      };
+
       // 首屏已在 HTML 里写好 src，这里同步一次状态即可
-      showSlide(0);
+      applyLiveMode();
+      window.addEventListener('resize', scheduleLiveMode);
+      window.addEventListener('orientationchange', scheduleLiveMode);
+      window.addEventListener('load', scheduleLiveMode);
     }
   }
 
