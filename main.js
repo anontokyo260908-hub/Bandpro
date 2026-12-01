@@ -212,11 +212,12 @@
 
     // 卡片尺寸自适应：
     // 先按可用宽度算出「刚好放下一排」需要的卡片高度，
-    // 和偏好的最大高度取小；只要还没低于最小可读高度，就保持静态横排。
-    // 缩到最小仍然放不下时才切成轮播。
+    // 和偏好的最大高度取小；只要卡片宽度还不小于 MIN_CARD_W，就保持静态横排。
+    // 缩到 MIN_CARD_W 以下才切成轮播。
+    var MIN_CARD_W = 180; // 想更早切轮播就调大，想更晚切就调小
+
     var memberPlan = function () {
       var preferred = Math.max(340, Math.min(660, window.innerHeight * 0.6));
-      var minH = Math.max(300, Math.min(412, window.innerHeight * 0.34));
 
       if (!memberCount) return { carousel: false, height: preferred };
 
@@ -233,7 +234,7 @@
       var fitH = cardW * (680 / 242);
       var h = Math.min(fitH, preferred);
 
-      if (h >= minH) return { carousel: false, height: h };
+      if (cardW >= MIN_CARD_W) return { carousel: false, height: h };
       return { carousel: true, height: preferred };
     };
 
@@ -625,7 +626,12 @@
 
     var overflow = false;
     for (var i = 0; i < sections.length; i++) {
-      if (sections[i].scrollHeight > sections[i].clientHeight + 2) {
+      var s = sections[i];
+      var oy = getComputedStyle(s).overflowY;
+      // 允许板块自己滚动（overflow-y: auto / scroll）时不算「放不下」，
+      // 这样手机上仍然保留整页吸附
+      var canScroll = oy === 'auto' || oy === 'scroll';
+      if (!canScroll && s.scrollHeight > s.clientHeight + 2) {
         overflow = true;
         break;
       }
@@ -648,7 +654,20 @@
   checkSnap();
   window.addEventListener('resize', scheduleSnap);
   window.addEventListener('orientationchange', scheduleSnap);
-  window.addEventListener('load', scheduleSnap);
+  window.addEventListener('load', function () {
+    scheduleSnap();
+    // 图片/字体晚到会改变板块高度，补测两次
+    setTimeout(scheduleSnap, 800);
+    setTimeout(scheduleSnap, 2200);
+  });
+
+  // 图片加载完成也会改变板块高度
+  Array.prototype.forEach.call(document.images, function (img) {
+    if (!img.complete) {
+      img.addEventListener('load', scheduleSnap);
+      img.addEventListener('error', scheduleSnap);
+    }
+  });
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(scheduleSnap);

@@ -67,6 +67,7 @@ html {
 
 .snap-section {
   height: 100vh;
+  height: 100dvh;
   padding-inline: 5%;
   position: relative;
   overflow: hidden;
@@ -80,6 +81,7 @@ html.no-snap {
 html.no-snap .snap-section {
   height: auto;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: visible;
 }
 
@@ -444,6 +446,7 @@ h2 {
   position: relative;
   display: flex;
   align-items: flex-start;
+  justify-content: center;
   gap: clamp(14px, 2.4vw, 56px);
   height: calc(var(--member-h) + 7vh);
   overflow: hidden;
@@ -1382,6 +1385,18 @@ footer p {
     translate: none;
   }
 
+  /* 手机上板块内容略高于一屏时，在板块内部滚动，
+     而不是让 checkSnap 把整页吸附关掉 */
+  .snap-section {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .snap-section::-webkit-scrollbar {
+    display: none;
+  }
+
   #discography {
     padding-block: 10vh 4vh;
   }
@@ -1431,8 +1446,14 @@ footer p {
     gap: 2rem;
   }
 
+  #profile {
+    padding-top: 16vh;
+    padding-bottom: 4vh;
+  }
+
   .profile-img-box {
-    width: 100%;
+    width: min(100%, 34vh);
+    margin-inline: auto;
   }
 
   .decor {
