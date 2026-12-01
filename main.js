@@ -100,38 +100,57 @@
       // 只让当前这一屏持有 src：切走的 iframe 清空 src。
       // 因为跨域的 B 站播放器没法从外部暂停，清掉 src 才能既省流量、
       // 又保证切走之后旧视频不会在后台继续出声。
-      var mountFrame = function (slide, active) {
+      // 注意：清空要等滑出动画结束，否则切屏中途画面会先变成封面图。
+      var mountFrame = function (slide) {
         var frame = slide.querySelector('iframe');
         if (!frame) return;
-
-        if (active) {
-          var src = frame.getAttribute('data-src');
-          if (src && !frame.getAttribute('src')) frame.setAttribute('src', src);
-        } else if (frame.getAttribute('src')) {
-          frame.removeAttribute('src');
-        }
+        var src = frame.getAttribute('data-src');
+        if (src && !frame.getAttribute('src')) frame.setAttribute('src', src);
       };
 
+      var clearFrame = function (slide) {
+        var frame = slide.querySelector('iframe');
+        if (frame && frame.getAttribute('src')) frame.removeAttribute('src');
+      };
+
+      var clearTimer = null;
+
       var showSlide = function (index) {
+        var prevIndex = liveIndex;
         liveIndex = ((index % liveSlides.length) + liveSlides.length) % liveSlides.length;
 
         // 轨道宽度 = 视口宽度，所以每一屏正好是 100%
-        liveTrack.style.transform = 'translateX(-' + liveIndex * 100 + '%)';
+        liveTrack.style.transform = 'translateX(-' + (liveIndex * 100) + '%)';
+
+        if (clearTimer !== null) {
+          clearTimeout(clearTimer);
+          clearTimer = null;
+        }
 
         liveSlides.forEach(function (slide, i) {
           var active = i === liveIndex;
+          // 刚滑出去的那一屏先留着画面，等动画播完再清
+          var outgoing = i === prevIndex && prevIndex !== liveIndex;
+
           slide.classList.toggle('is-active', active);
 
           if (active) {
             slide.removeAttribute('aria-hidden');
             slide.removeAttribute('inert');
+            mountFrame(slide);
           } else {
             slide.setAttribute('aria-hidden', 'true');
             slide.setAttribute('inert', '');
+            if (!outgoing) clearFrame(slide);
           }
-
-          mountFrame(slide, active);
         });
+
+        clearTimer = setTimeout(function () {
+          clearTimer = null;
+          liveSlides.forEach(function (slide, i) {
+            if (i !== liveIndex) clearFrame(slide);
+          });
+        }, 560);
 
         var slide = liveSlides[liveIndex];
         var title = slide.getAttribute('data-title') || '';

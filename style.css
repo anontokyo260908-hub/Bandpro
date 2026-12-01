@@ -905,6 +905,9 @@ h2 {
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: #ffffff;
+  /* 让 ::after 的 z-index:-1 只退到标题文字后面，
+     而不是退到板块的黑色背景后面（那样下划线就看不见了） */
+  isolation: isolate;
 }
 
 /* 黄色下划线，与全站标题风格统一 */
@@ -1026,6 +1029,13 @@ h2 {
 
 .live-nav:active {
   transform: translateY(-50%) scale(0.94);
+}
+
+/* 系统开启「减少动态效果」时直接切屏，不做滑动动画 */
+@media (prefers-reduced-motion: reduce) {
+  .live-track {
+    transition: none;
+  }
 }
 
 /* 视频来源标注：小字、灰色，点击跳 B 站原页面
