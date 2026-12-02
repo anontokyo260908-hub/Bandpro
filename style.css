@@ -772,7 +772,7 @@ h2 {
   width: 100%;
   height: 100%;
   display: flex;
-  animation: carouselSlide 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: carouselSlide 42s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .carousel-inner img {
@@ -784,11 +784,14 @@ h2 {
 }
 
 @keyframes carouselSlide {
-  0%, 20%   { transform: translateX(0); }
-  25%, 45%  { transform: translateX(-100%); }
-  50%, 70%  { transform: translateX(-200%); }
-  75%, 95%  { transform: translateX(-300%); }
-  100%      { transform: translateX(-300%); }
+  0%, 10.28%   { transform: translateX(0); }
+  14.29%, 24.57% { transform: translateX(-100%); }
+  28.57%, 38.86% { transform: translateX(-200%); }
+  42.86%, 53.14% { transform: translateX(-300%); }
+  57.14%, 67.43% { transform: translateX(-400%); }
+  71.43%, 81.71% { transform: translateX(-500%); }
+  85.71%, 95.99% { transform: translateX(-600%); }
+  100%         { transform: translateX(-600%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1540,14 +1543,50 @@ h2 {
   border: 0;
 }
 
+/* ---------- 纯 CSS Live 轮播：3 个 radio 控制当前视频 ---------- */
+.live-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.live-head,
+.live-source {
+  display: none;
+}
+
+#live-1:checked ~ .live-heads .live-head--1,
+#live-2:checked ~ .live-heads .live-head--2,
+#live-3:checked ~ .live-heads .live-head--3 {
+  display: block;
+}
+
+#live-1:checked ~ .live-source--1,
+#live-2:checked ~ .live-source--2,
+#live-3:checked ~ .live-source--3 {
+  display: flex;
+}
+
+.live-slide {
+  display: none;
+}
+
+#live-1:checked ~ .live-stage .live-slide--1,
+#live-2:checked ~ .live-stage .live-slide--2,
+#live-3:checked ~ .live-stage .live-slide--3 {
+  display: block;
+}
+@media (max-width: 1024px) {
 /* ---------- 纵向堆叠模式（手机/竖屏，main.js 加 .is-stacked） ----------
    三个视频连同各自的标题上下排列，在板块内部滚动，和专辑列表一致 */
-#live.is-stacked {
+#live {
   justify-content: flex-start;
   padding-top: 12vh;
 }
 
-#live.is-stacked h2 {
+#live h2 {
   position: relative;
   top: auto;
   left: auto;
@@ -1555,20 +1594,20 @@ h2 {
   margin-bottom: 4vh;
 }
 
-#live.is-stacked .live-head,
-#live.is-stacked .live-nav,
-#live.is-stacked .live-source {
+#live .live-head,
+#live .live-nav,
+#live .live-source {
   display: none;
 }
 
-#live.is-stacked .live-stage {
+#live .live-stage {
   display: block;
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
 }
 
-#live.is-stacked .live-viewport {
+#live .live-viewport {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -1579,11 +1618,11 @@ h2 {
   scrollbar-width: none;
 }
 
-#live.is-stacked .live-viewport::-webkit-scrollbar {
+#live .live-viewport::-webkit-scrollbar {
   display: none;
 }
 
-#live.is-stacked .live-track {
+#live .live-track {
   display: block;
   height: auto;
   transform: none !important;
@@ -1591,7 +1630,7 @@ h2 {
   will-change: auto;
 }
 
-#live.is-stacked .live-slide {
+#live .live-slide {
   position: static;
   display: block;
   width: 100%;
@@ -1601,12 +1640,12 @@ h2 {
   flex: none;
 }
 
-#live.is-stacked .live-slide-head {
+#live .live-slide-head {
   display: block;
   margin-bottom: 1.6vh;
 }
 
-#live.is-stacked .live-frame {
+#live .live-frame {
   height: auto;
   aspect-ratio: 16 / 9;
   background-color: #000000;
@@ -1614,6 +1653,8 @@ h2 {
   background-size: cover;
   background-position: center;
   overflow: hidden;
+}
+
 }
 
 /* 左右切换按钮：圆形、平时透明，悬停填充主题黄。

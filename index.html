@@ -114,7 +114,10 @@
               <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535437/cjd0k9vrm4m0mg0flsiu.webp" alt="band live">
               <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535439/rxopfrhjidhytnkcuddg.webp" alt="band live">
               <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534446/khqyyibvk7cfho9w5xgo.webp" alt="band live">
-              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535437/cjd0k9vrm4m0mg0flsiu.webp" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235807/lp1mwhrnprkpqc9bnjfx.jpg" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235807/mcnkopymuzkhqqoqh8oe.jpg" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235806/iell22gihm2kuw5hzc5z.jpg" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235806/vumqbmkijaialurmqk66.jpg" alt="band live">
             </div>
           </div>
         </div>
@@ -648,129 +651,106 @@
       <div class="decor decor-flat decor-flat--right" aria-hidden="true">Live</div>
       <h2 class="title-line title-line--left">Live</h2>
 
-      <!-- 视频标题：放在播放器上方居中，字号比底部来源标注大。
-           标题与副标题会跟着左右切换的视频一起换（见 main.js） -->
-      <div class="live-head">
-        <h3 class="live-title" id="liveTitle">Here comes the gangster</h3>
-        <p class="live-sub" id="liveSub">【柏林护士】乐队的夏天 3 · 纯享舞台</p>
+      <!-- 纯 CSS 轮播：3 个 radio 控制当前视频，左右箭头是 label -->
+      <input class="live-radio" type="radio" name="liveSlide" id="live-1" checked>
+      <input class="live-radio" type="radio" name="liveSlide" id="live-2">
+      <input class="live-radio" type="radio" name="liveSlide" id="live-3">
+
+      <div class="live-heads">
+        <div class="live-head live-head--1">
+          <h3 class="live-title">Here comes the gangster</h3>
+          <p class="live-sub">【柏林护士】乐队的夏天 3 · 纯享舞台</p>
+        </div>
+        <div class="live-head live-head--2">
+          <h3 class="live-title">Philip Marlowe</h3>
+          <p class="live-sub">4K版【柏林护士】wink to music 2023</p>
+        </div>
+        <div class="live-head live-head--3">
+          <h3 class="live-title">Legilimens</h3>
+          <p class="live-sub">4K版【柏林护士】Live in NanJing 2023</p>
+        </div>
       </div>
 
-      <!-- B 站嵌入播放器轮播（共 3 个视频，左右按钮切换）
-
-           只给当前这一屏加载播放器：iframe 平时只写 data-src，
-           main.js 切到哪一屏才把 data-src 写进 src，同时清空其余 iframe 的 src。
-           这样既不会一开始就同时加载 3 个播放器，切走之后旧视频也不会继续出声。
-
-           1. src 用完整 https://，不用 // 协议相对地址
-              （用 // 时如果页面是 file:// 打开的，会变成 file://player.bilibili.com，直接失败）
-           2. referrerpolicy="no-referrer"：
-              B 站 playurl 接口对第三方 Referer 返回 403，
-              不带 Referer 或 Referer 为 player.bilibili.com 才是 200
-
-           as_wide=1  宽版播放器
-           danmaku=0  关弹幕
-           autoplay=0 不自动播放
-           high_quality=1 优先高清 -->
       <div class="live-stage">
-        <button class="live-nav live-nav--prev" type="button" id="livePrev" aria-label="上一个视频" aria-controls="liveTrack">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
-        </button>
-
         <div class="live-viewport" role="group" aria-roledescription="carousel" aria-label="Live 现场视频">
           <div class="live-track" id="liveTrack">
-            <div class="live-slide is-active"
-                 role="group"
-                 aria-roledescription="slide"
-                 aria-label="1 / 3"
-                 data-title="Here comes the gangster"
-                 data-sub="【柏林护士】乐队的夏天 3 · 纯享舞台"
-                 data-href="https://www.bilibili.com/video/BV1wh4y1P74F/"
-                 data-source="bilibili · 柏林护士乐队">
+            <div class="live-slide live-slide--1" role="group" aria-roledescription="slide" aria-label="1 / 3">
               <header class="live-slide-head">
                 <h3 class="live-slide-title">Here comes the gangster</h3>
                 <p class="live-slide-sub">【柏林护士】乐队的夏天 3 · 纯享舞台</p>
                 <a class="live-slide-source" href="https://www.bilibili.com/video/BV1wh4y1P74F/" target="_blank" rel="noopener noreferrer">Video via bilibili · 柏林护士乐队</a>
               </header>
               <div class="live-frame">
-                <iframe
-                  src="https://player.bilibili.com/player.html?bvid=BV1wh4y1P74F&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
-                  title="【柏林护士】Here comes the gangster · 乐队的夏天3"
-                  scrolling="no"
-                  frameborder="0"
-                  framespacing="0"
-                  referrerpolicy="no-referrer"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowfullscreen="true">
-                </iframe>
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1wh4y1P74F&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
+                        title="【柏林护士】Here comes the gangster · 乐队的夏天3"
+                        scrolling="no" frameborder="0" framespacing="0" referrerpolicy="no-referrer"
+                        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true"></iframe>
               </div>
+              <label class="live-nav live-nav--prev" for="live-3" aria-label="上一个视频">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+              </label>
+              <label class="live-nav live-nav--next" for="live-2" aria-label="下一个视频">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+              </label>
             </div>
-
-            <div class="live-slide"
-                 role="group"
-                 aria-roledescription="slide"
-                 aria-label="2 / 3"
-                 data-title="Philip Marlowe"
-                 data-sub="4K版【柏林护士】wink to music 2023"
-                 data-href="https://www.bilibili.com/video/BV1Vg4y117Tv/"
-                 data-source="bilibili · 为何ForWhy">
+            <div class="live-slide live-slide--2" role="group" aria-roledescription="slide" aria-label="2 / 3">
               <header class="live-slide-head">
                 <h3 class="live-slide-title">Philip Marlowe</h3>
                 <p class="live-slide-sub">4K版【柏林护士】wink to music 2023</p>
                 <a class="live-slide-source" href="https://www.bilibili.com/video/BV1Vg4y117Tv/" target="_blank" rel="noopener noreferrer">Video via bilibili · 为何ForWhy</a>
               </header>
               <div class="live-frame">
-                <iframe
-                  data-src="https://player.bilibili.com/player.html?bvid=BV1Vg4y117Tv&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
-                  title="4K版【柏林护士】《Philip Marlowe》wink to music 2023"
-                  scrolling="no"
-                  frameborder="0"
-                  framespacing="0"
-                  referrerpolicy="no-referrer"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowfullscreen="true">
-                </iframe>
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1Vg4y117Tv&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
+                        title="4K版【柏林护士】《Philip Marlowe》wink to music 2023"
+                        scrolling="no" frameborder="0" framespacing="0" referrerpolicy="no-referrer"
+                        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true"></iframe>
               </div>
+              <label class="live-nav live-nav--prev" for="live-1" aria-label="上一个视频">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+              </label>
+              <label class="live-nav live-nav--next" for="live-3" aria-label="下一个视频">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+              </label>
             </div>
-
-            <div class="live-slide"
-                 role="group"
-                 aria-roledescription="slide"
-                 aria-label="3 / 3"
-                 data-title="Legilimens"
-                 data-sub="4K版【柏林护士】Live in NanJing 2023"
-                 data-href="https://www.bilibili.com/video/BV1LpamzRE4V/"
-                 data-source="bilibili · 为何ForWhy">
+            <div class="live-slide live-slide--3" role="group" aria-roledescription="slide" aria-label="3 / 3">
               <header class="live-slide-head">
                 <h3 class="live-slide-title">Legilimens</h3>
                 <p class="live-slide-sub">4K版【柏林护士】Live in NanJing 2023</p>
                 <a class="live-slide-source" href="https://www.bilibili.com/video/BV1LpamzRE4V/" target="_blank" rel="noopener noreferrer">Video via bilibili · 为何ForWhy</a>
               </header>
               <div class="live-frame">
-                <iframe
-                  data-src="https://player.bilibili.com/player.html?bvid=BV1LpamzRE4V&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
-                  title="4K版【柏林护士】《Legilimens》Live in NanJing 2023"
-                  scrolling="no"
-                  frameborder="0"
-                  framespacing="0"
-                  referrerpolicy="no-referrer"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowfullscreen="true">
-                </iframe>
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1LpamzRE4V&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
+                        title="4K版【柏林护士】《Legilimens》Live in NanJing 2023"
+                        scrolling="no" frameborder="0" framespacing="0" referrerpolicy="no-referrer"
+                        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true"></iframe>
               </div>
+              <label class="live-nav live-nav--prev" for="live-2" aria-label="上一个视频">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+              </label>
+              <label class="live-nav live-nav--next" for="live-1" aria-label="下一个视频">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+              </label>
             </div>
           </div>
         </div>
-
-        <button class="live-nav live-nav--next" type="button" id="liveNext" aria-label="下一个视频" aria-controls="liveTrack">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
-        </button>
       </div>
 
-      <p class="live-source">
-        <span class="live-count" id="liveCount">01 / 03</span>
+      <p class="live-source live-source--1">
+        <span class="live-count">01 / 03</span>
         <span class="live-sep" aria-hidden="true">·</span>
-        Video via <a id="liveLink" href="https://www.bilibili.com/video/BV1wh4y1P74F/" target="_blank" rel="noopener noreferrer">bilibili · 柏林护士乐队</a>
+        Video via <a href="https://www.bilibili.com/video/BV1wh4y1P74F/" target="_blank" rel="noopener noreferrer">bilibili · 柏林护士乐队</a>
       </p>
+      <p class="live-source live-source--2">
+        <span class="live-count">02 / 03</span>
+        <span class="live-sep" aria-hidden="true">·</span>
+        Video via <a href="https://www.bilibili.com/video/BV1Vg4y117Tv/" target="_blank" rel="noopener noreferrer">bilibili · 为何ForWhy</a>
+      </p>
+      <p class="live-source live-source--3">
+        <span class="live-count">03 / 03</span>
+        <span class="live-sep" aria-hidden="true">·</span>
+        Video via <a href="https://www.bilibili.com/video/BV1LpamzRE4V/" target="_blank" rel="noopener noreferrer">bilibili · 为何ForWhy</a>
+      </p>
+
     </section>
 
     <section class="gallery-section snap-section" id="gallery">
