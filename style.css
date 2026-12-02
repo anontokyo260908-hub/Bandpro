@@ -1845,7 +1845,8 @@ footer p {
   }
 
   #discography {
-    padding-block: 10vh 4vh;
+    /* 底部留 5vh：专辑列表容器的截断边与右侧衬字的底边对齐 */
+    padding-block: 10vh 5vh;
   }
 
   /* 手机上专辑保持竖向列表，但收进 Discography 这一屏里：
@@ -1945,9 +1946,13 @@ footer p {
     max-width: 100%;
   }
 
-  #members,
-  #discography {
+  #members {
     padding-bottom: 10vh;
+  }
+
+  /* 专辑列表容器的截断边与右侧衬字底边对齐（都距页面底部 5vh） */
+  #discography {
+    padding-bottom: 5vh;
   }
 
   /* 成员卡高度由 main.js 按可用宽度自适应，这里不再写死 */
