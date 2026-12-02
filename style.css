@@ -1969,7 +1969,94 @@ footer p {
 
   .modal-content {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 0;
+  }
+
+  /* 手机上详情页：票根卡片造型，四周 5% 边距，内容超高时在弹层内滚动 */
+  .show-modal {
+    display: block;
+    padding: 5%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: #ededed;
+  }
+
+  .show-modal-inner {
+    position: relative;
+    max-width: none;
+    padding: 10vw 0 8vw;
+    background-color: #ffffff;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 底部锯齿边（票根撕口） */
+  .show-modal-inner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 0 L10 10 L20 0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 20px 10px;
+  }
+
+  .modal-close {
+    top: 3vw;
+    right: 3vw;
+    font-size: 2.2rem;
+  }
+
+  /* 海报左右各留 10%（卡片内再补 5vw），上方 15% 由卡片上内边距 10vw 撑开 */
+  .modal-poster {
+    margin-inline: 5vw;
+  }
+
+  .modal-poster img {
+    max-width: 100%;
+  }
+
+  /* 信息文字左右各 15%（卡片内 10vw），并与海报隔 10% */
+  .modal-text {
+    margin-inline: 10vw;
+    margin-top: 10vw;
+  }
+
+  /* 除演出标题外，信息行距收紧 */
+  .modal-text p {
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+
+  /* 票价区：虚线检票口横贯整张卡片 + 两侧半圆缺口 */
+  .ticket-info {
+    position: relative;
+    margin-top: 2.4vw;
+    margin-inline: -10vw;
+    padding-top: 5vw;
+    padding-inline: 10vw;
+    border-top: 2px dashed #d0d0d0;
+  }
+
+  .ticket-info::before,
+  .ticket-info::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ededed;
+  }
+
+  .ticket-info::before {
+    left: -12px;
+  }
+
+  .ticket-info::after {
+    right: -12px;
   }
 
   .modal-side-text {
