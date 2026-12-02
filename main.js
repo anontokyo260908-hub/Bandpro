@@ -1,79 +1,13 @@
 /* Berlin Psycho Nurses — 交互脚本
- * 1. 导航：宽度放不下时收起为右侧列表图标
- * 2. Live：三个 B 站视频左右轮播，按钮切屏时同步标题 / 来源，并只保留当前 iframe
- * 3. Members：宽屏放得下全部卡片时静态横排，放不下时切成主卡居中的自动轮播
- * 4. Discography：滚轮驱动专辑滚动（宽屏横向 / 窄屏纵向），滚到最后一张才放行到下一板块
- * 5. Discography：滚轮驱动专辑滚动（播放器本身已改为纯 CSS 的 :target 实现）
- * 6. 吸附：按内容实际高度决定是否启用 scroll-snap
+ * 1. Live：三个 B 站视频左右轮播，按钮切屏时同步标题 / 来源，并只保留当前 iframe
+ * 2. Members：宽屏放得下全部卡片时静态横排，放不下时切成主卡居中的自动轮播
+ * 3. Discography：滚轮驱动专辑滚动（宽屏横向 / 窄屏纵向），滚到最后一张才放行到下一板块
+ *
+ * 导航菜单、播放器、标题衬线、整页吸附都已改为纯 CSS，不在这里
  */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-
-  /* ================= 导航自适应 ================= */
-
-  var nav = document.getElementById('mainNav');
-  var navMenu = document.getElementById('navMenu');
-  var navToggle = nav ? nav.querySelector('.nav-toggle') : null;
-  var navLinks = nav ? nav.querySelector('.nav-links') : null;
-
-  if (nav && navMenu && navToggle && navLinks) {
-    var MIN_GAP = 24;
-
-    var measureNav = function () {
-      nav.classList.remove('is-collapsed');
-
-      var cs = getComputedStyle(nav);
-      var padding = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      var logo = nav.querySelector('.nav-logo');
-      var logoW = logo ? logo.getBoundingClientRect().width : 0;
-
-      var need = navLinks.scrollWidth;
-      var avail = nav.clientWidth - padding - logoW - MIN_GAP;
-
-      if (need > avail) {
-        nav.classList.add('is-collapsed');
-      }
-    };
-
-    navToggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = navMenu.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!navMenu.contains(e.target)) {
-        navMenu.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function (a) {
-      a.addEventListener('click', function () {
-        navMenu.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    var navRaf = null;
-    var scheduleNav = function () {
-      if (navRaf !== null) return;
-      navRaf = requestAnimationFrame(function () {
-        navRaf = null;
-        measureNav();
-      });
-    };
-
-    measureNav();
-    window.addEventListener('resize', scheduleNav);
-    window.addEventListener('orientationchange', scheduleNav);
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(measureNav);
-    }
-  }
 
   /* ================= Live 视频轮播 ================= */
 
@@ -600,85 +534,4 @@
     });
   }
 
-  /* ================= 吸附：按内容实际高度决定 ================= */
-
-  var sections = Array.prototype.slice.call(document.querySelectorAll('.snap-section'));
-
-  var checkSnap = function () {
-    if (!sections.length) return;
-
-    root.classList.remove('no-snap');
-    root.classList.add('is-measuring');
-    void root.offsetHeight;
-
-    var overflow = false;
-    for (var i = 0; i < sections.length; i++) {
-      var s = sections[i];
-      var oy = getComputedStyle(s).overflowY;
-      // 允许板块自己滚动（overflow-y: auto / scroll）时不算「放不下」，
-      // 这样手机上仍然保留整页吸附
-      var canScroll = oy === 'auto' || oy === 'scroll';
-      if (!canScroll && s.scrollHeight > s.clientHeight + 2) {
-        overflow = true;
-        break;
-      }
-    }
-
-    root.classList.remove('is-measuring');
-
-    if (overflow) root.classList.add('no-snap');
-  };
-
-  var snapRaf = null;
-  var scheduleSnap = function () {
-    if (snapRaf !== null) return;
-    snapRaf = requestAnimationFrame(function () {
-      snapRaf = null;
-      checkSnap();
-    });
-  };
-
-  checkSnap();
-  window.addEventListener('resize', scheduleSnap);
-  window.addEventListener('orientationchange', scheduleSnap);
-  window.addEventListener('load', function () {
-    scheduleSnap();
-    // 图片/字体晚到会改变板块高度，补测两次
-    setTimeout(scheduleSnap, 800);
-    setTimeout(scheduleSnap, 2200);
-  });
-
-  // 图片加载完成也会改变板块高度
-  Array.prototype.forEach.call(document.images, function (img) {
-    if (!img.complete) {
-      img.addEventListener('load', scheduleSnap);
-      img.addEventListener('error', scheduleSnap);
-    }
-  });
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(scheduleSnap);
-  }
-
-  /* ================= 调试：控制台执行 snapDebug() ================= */
-
-  window.snapDebug = function () {
-    root.classList.add('is-measuring');
-    void root.offsetHeight;
-
-    var rows = sections.map(function (s) {
-      return {
-        id: s.id || s.className,
-        scrollHeight: s.scrollHeight,
-        clientHeight: s.clientHeight,
-        overflow: s.scrollHeight - s.clientHeight
-      };
-    });
-
-    root.classList.remove('is-measuring');
-
-    console.table(rows);
-    console.log('当前状态:', root.className || '(吸附开启)');
-    return rows;
-  };
 })();

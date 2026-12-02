@@ -72,6 +72,8 @@ html {
   position: relative;
   overflow: hidden;
   scroll-snap-align: start;
+  /* 供标题衬线的滚动驱动动画引用：以「整个板块」进入视口的进度为准 */
+  view-timeline-name: --section;
 }
 
 html.no-snap {
@@ -153,9 +155,10 @@ h2 {
 /* 纯 CSS 滚动驱动：线随板块进入视口的进度从边缘长出来，不需要 JS */
 @supports (animation-timeline: view()) {
   .title-line::after {
-    animation: titleLineGrow 2s cubic-bezier(0.16, 0.84, 0.24, 1) both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 90%;
+    animation: titleLineGrow linear both;
+    animation-timeline: --section;
+    animation-range: entry 20% entry 100%;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -268,75 +271,96 @@ h2 {
   transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
-.nav-menu.is-open .bar-1 {
-  transform: translateY(5px) rotate(45deg);
+.nav-close,
+.nav-backdrop {
+  display: none;
 }
 
-.nav-menu.is-open .bar-2 {
-  opacity: 0;
-}
+/* ≤860px 收起为下拉菜单：纯 CSS，靠 :target 开合 */
+@media (max-width: 860px) {
+  /* 打开菜单时铺一层全屏遮罩，点空白处关闭（锚点指向不存在的 id → 不滚动） */
+  #navMenu:target .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+  .nav-open {
+    display: flex;
+  }
 
-.nav-menu.is-open .bar-3 {
-  transform: translateY(-5px) rotate(-45deg);
-}
+  #navMenu:target .nav-open {
+    display: none;
+  }
 
-.main-nav.is-collapsed .nav-toggle {
-  display: flex;
-}
+  #navMenu:target .nav-close {
+    display: flex;
+  }
 
-.main-nav.is-collapsed .nav-links {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  min-width: 200px;
-  padding: 0.4rem 0;
-  background-color: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-}
+  #navMenu:target .bar-1 {
+    transform: translateY(5px) rotate(45deg);
+  }
 
-.main-nav.is-collapsed .nav-menu:hover .nav-links,
-.main-nav.is-collapsed .nav-menu:focus-within .nav-links,
-.main-nav.is-collapsed .nav-menu.is-open .nav-links {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-}
+  #navMenu:target .bar-2 {
+    opacity: 0;
+  }
 
-.main-nav.is-collapsed .nav-links li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
+  #navMenu:target .bar-3 {
+    transform: translateY(-5px) rotate(-45deg);
+  }
 
-.main-nav.is-collapsed .nav-links li:last-child {
-  border-bottom: 0;
-}
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 200px;
+    padding: 0.4rem 0;
+    background-color: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  }
 
-.main-nav.is-collapsed .nav-links a {
-  display: block;
-  padding: 0.7rem 1.4rem;
-  font-size: 1rem;
-}
+  #navMenu:target .nav-links {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
 
-.main-nav.is-collapsed .nav-links a::after {
-  left: 0;
-  bottom: 0;
-  width: 3px;
-  height: 100%;
-}
+  .nav-links li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
 
-.main-nav.is-collapsed .nav-links a:hover::after,
-.main-nav.is-collapsed .nav-links a:focus-visible::after {
-  width: 3px;
+  .nav-links li:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.7rem 1.4rem;
+    font-size: 1rem;
+  }
+
+  .nav-links a::after {
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    height: 100%;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a:focus-visible::after {
+    width: 3px;
+  }
 }
 
 /* ---------- 首屏 ---------- */
