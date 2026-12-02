@@ -921,7 +921,7 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: 5vw;
-  padding-inline: 5%;
+  padding-inline: 10%;
   padding-top: max(16vh, 110px);
   transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
   opacity: 0;
@@ -952,11 +952,110 @@ h2 {
   border: 0;
 }
 
+/* 加载占位：垫在 iframe 后面，播放器画出来后就被盖住 */
+.net-loading {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e6e6e6 25%, #f6f6f6 37%, #e6e6e6 63%);
+  background-size: 400% 100%;
+  animation: netShimmer 1.4s linear infinite;
+  color: #8a8a8a;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.net-loading i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dotJump 1.2s infinite;
+}
+
+.net-loading i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.net-loading i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes netShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+@keyframes dotJump {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* 多曲目专辑：用单选按钮切换当前曲目的播放器 */
+.track-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.track-item label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.track-players {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5vh;
+  transform: translateX(-50%);
+  width: min(560px, 55vw);
+  z-index: 5;
+}
+
+.track-players .net-player {
+  display: none;
+  position: relative;
+}
+
+#a5-1:checked ~ .track-players > .net-player:nth-child(1),
+#a5-2:checked ~ .track-players > .net-player:nth-child(2),
+#a5-3:checked ~ .track-players > .net-player:nth-child(3),
+#a5-4:checked ~ .track-players > .net-player:nth-child(4),
+#a7-1:checked ~ .track-players > .net-player:nth-child(1),
+#a7-2:checked ~ .track-players > .net-player:nth-child(2),
+#a7-3:checked ~ .track-players > .net-player:nth-child(3),
+#a7-4:checked ~ .track-players > .net-player:nth-child(4),
+#a6-1:checked ~ .track-players > .net-player:nth-child(1),
+#a6-2:checked ~ .track-players > .net-player:nth-child(2),
+#a6-3:checked ~ .track-players > .net-player:nth-child(3),
+#a6-4:checked ~ .track-players > .net-player:nth-child(4),
+#a6-5:checked ~ .track-players > .net-player:nth-child(5),
+#a6-6:checked ~ .track-players > .net-player:nth-child(6),
+#a6-7:checked ~ .track-players > .net-player:nth-child(7),
+#a6-8:checked ~ .track-players > .net-player:nth-child(8),
+#a6-9:checked ~ .track-players > .net-player:nth-child(9),
+#a6-10:checked ~ .track-players > .net-player:nth-child(10),
+#a6-11:checked ~ .track-players > .net-player:nth-child(11) {
+  display: block;
+}
+
 .record-disc {
   position: relative;
   width: var(--disc);
   flex-shrink: 0;
-  margin-left: calc(var(--disc) * -0.26);
+  margin-left: 0;
   cursor: pointer;
 }
 
@@ -1776,11 +1875,17 @@ footer p {
     flex-direction: column;
     justify-content: center;
     gap: 1.5rem;
+    padding-inline: 5%;
     padding-top: 16vh;
     padding-bottom: 14vh;
   }
 
   .net-player {
+    width: min(90vw, 560px);
+    bottom: 2.5vh;
+  }
+
+  .track-players {
     width: min(90vw, 560px);
     bottom: 2.5vh;
   }
