@@ -1582,9 +1582,7 @@ h2 {
 }
 
 .shows-outer {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
+  overflow: hidden;
 }
 
 .shows-outer::-webkit-scrollbar {
@@ -1594,12 +1592,36 @@ h2 {
 .shows-wrap {
   display: flex;
   align-items: flex-start;
-  gap: 3rem;
+  gap: 0;
+  width: max-content;
+  animation: showsMarquee 30s linear infinite;
+}
+
+/* 悬停或用键盘聚焦时暂停 */
+.shows-outer:hover .shows-wrap,
+.shows-outer:focus-within .shows-wrap {
+  animation-play-state: paused;
+}
+
+@keyframes showsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shows-wrap {
+    animation: none;
+  }
 }
 
 .shows-item {
   display: block;
   flex: 0 0 30vh;
+  margin-right: 3rem;
   padding: 12px;
   background-color: #fff500;
   transition: 0.3s ease;
@@ -1636,8 +1658,15 @@ h2 {
   .gallery-wrap,
   .shows-wrap {
     display: block;
+    width: auto;
     column-count: 2;
     column-gap: 8px;
+    animation: none;
+  }
+
+  /* 跑马灯用的重复海报在手机端不显示，保持原来的 6 张 */
+  .shows-item[aria-hidden="true"] {
+    display: none;
   }
 
   .gallery-item,
@@ -1972,9 +2001,11 @@ footer p {
     gap: 0;
   }
 
-  /* 手机上详情页：票根卡片造型，四周 5% 边距，内容超高时在弹层内滚动 */
+  /* 手机上详情页：票根卡片造型，卡片高度随屏幕自适应（不超出页面） */
   .show-modal {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 5%;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -1983,11 +2014,25 @@ footer p {
 
   .show-modal-inner {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     max-width: none;
-    padding: 10vw 0 8vw;
+    /* 固定为视口高度减去上下各 5% 边距，内部用弹性布局分配空间 */
+    height: calc(100dvh - 10vw);
+    padding: 10vw 0 5vw;
     background-color: #ffffff;
     border-radius: 22px 22px 0 0;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 内容区纵向弹性：海报占剩余空间，文字和票根保持原高 */
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   /* 底部锯齿边（票根撕口） */
@@ -2009,19 +2054,34 @@ footer p {
     font-size: 2.2rem;
   }
 
-  /* 海报左右各留 10%（卡片内再补 5vw），上方 15% 由卡片上内边距 10vw 撑开 */
+  /* 海报：左右 10%，占满剩余高度并居中，图片等比缩放 */
   .modal-poster {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-inline: 5vw;
   }
 
-  .modal-poster img {
-    max-width: 100%;
+  .modal-poster::after {
+    display: none;
   }
 
-  /* 信息文字左右各 15%（卡片内 10vw），并与海报隔 10% */
+  .modal-poster img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border: 10px solid #fff500;
+  }
+
+  /* 信息文字与海报左对齐（同为卡片内 5vw），并与海报隔 10% */
   .modal-text {
-    margin-inline: 10vw;
-    margin-top: 10vw;
+    flex: 0 0 auto;
+    margin-inline: 5vw;
+    margin-top: 8vw;
   }
 
   /* 除演出标题外，信息行距收紧 */
@@ -2030,13 +2090,24 @@ footer p {
     line-height: 1.35;
   }
 
-  /* 票价区：虚线检票口横贯整张卡片 + 两侧半圆缺口 */
+  /* 票价三行，左对齐；最后一行不留下边距，保证上下间距对称 */
+  .ticket-info p {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .ticket-info p:last-child {
+    margin-bottom: 0;
+  }
+
   .ticket-info {
     position: relative;
-    margin-top: 2.4vw;
-    margin-inline: -10vw;
-    padding-top: 5vw;
-    padding-inline: 10vw;
+    margin-top: 5vw;
+    margin-inline: -5vw;
+    /* 上间距 = 卡片底部留白 5vw + 锯齿高度 10px，让票价行居中 */
+    padding-top: calc(5vw + 10px);
+    padding-inline: 5vw;
     border-top: 2px dashed #d0d0d0;
   }
 
