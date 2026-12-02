@@ -830,7 +830,8 @@ h2 {
   padding-block: 1rem 0;
   padding-left: 15%;
   gap: clamp(1.5rem, 4vw, 4rem);
-  overflow: hidden;
+  /* 不能 hidden：右侧轮播用了负 margin 往上顶，hidden 会在容器顶边硬切一刀 */
+  overflow: visible;
 }
 
 /* 左：专辑名 + 日期 */
@@ -902,6 +903,7 @@ h2 {
 
 /* 右：竖向唱片轮播（和 Gallery 一样自动滚，只是方向向上；间距缩小呈层叠感） */
 .album-picks {
+  position: relative;
   flex: 0 0 clamp(280px, 40vw, 640px);
   display: flex;
   flex-direction: column;
@@ -909,9 +911,29 @@ h2 {
   overflow: hidden;
   /* 往上顶到和标题顶部齐平 */
   margin-top: -15vh;
-  /* 上下渐隐：滚动时唱片淡入淡出，而不是被硬切一刀 */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+/* 上下渐隐（白色渐变盖住边缘，和板块底色一致） */
+.album-picks::before,
+.album-picks::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.album-picks::before {
+  top: 0;
+  height: 20vh;
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.album-picks::after {
+  bottom: 0;
+  height: 14vh;
+  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .album-picks-track {
