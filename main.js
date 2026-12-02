@@ -108,11 +108,13 @@
         }
       };
 
-      /* 手机/竖屏自适应：
-         当「视频 + 标题」不足页面高度的 60% 时，左右轮播会显得很小，
-         改成三个视频纵向排列、板块内部滚动（和专辑列表一样）；
-         够大时保持左右轮播。 */
+      /* 手机/平板自适应：
+         ≤1024px 一律改成三个视频纵向排列、板块内部滚动（信息流形式）；
+         更宽时再看「视频 + 标题」是否不足页面高度的 60%，不足也堆叠，
+         够大就保持左右轮播。 */
       var liveShouldStack = function () {
+        if (window.matchMedia('(max-width: 1024px)').matches) return true;
+
         var contentW = liveSection.clientWidth * 0.9; // 左右各 5% 版心边距
         var videoW = Math.min(1100, contentW, window.innerHeight);
         var videoH = videoW * 9 / 16;

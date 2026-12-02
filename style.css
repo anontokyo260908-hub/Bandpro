@@ -1514,9 +1514,12 @@ h2 {
 }
 
 .gallery-title {
+  position: absolute;
+  top: 12vh;
+  right: 5%;
   color: #ffffff;
   text-align: right;
-  margin-bottom: 6vh;
+  margin-bottom: 0;
 }
 
 .gallery-outer {
@@ -1571,8 +1574,11 @@ h2 {
 }
 
 .shows-title {
+  position: absolute;
+  top: 12vh;
+  left: 5%;
   text-align: left;
-  margin-bottom: 6vh;
+  margin-bottom: 0;
 }
 
 .shows-outer {
@@ -1611,6 +1617,60 @@ h2 {
 .shows-item:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 手机端：Gallery / Shows 改成双列瀑布流（小红书式信息流） */
+@media (max-width: 768px) {
+  .gallery-section,
+  .shows-section {
+    align-items: flex-start;
+    padding-block: 18vh 8vh;
+  }
+
+  .gallery-outer,
+  .shows-outer {
+    overflow: visible;
+  }
+
+  /* 用多列布局做瀑布流：每列一张张往下排，高度自然错落 */
+  .gallery-wrap,
+  .shows-wrap {
+    display: block;
+    column-count: 2;
+    column-gap: 8px;
+  }
+
+  .gallery-item,
+  .shows-item {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 8px;
+    padding: 0;
+    break-inside: avoid;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: transparent;
+  }
+
+  .gallery-item:nth-child(even),
+  .shows-item:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .gallery-item img,
+  .shows-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .gallery-item:hover,
+  .shows-item:hover {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
 .show-modal {
