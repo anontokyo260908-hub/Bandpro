@@ -71,36 +71,55 @@
       <div class="decor decor-right" aria-hidden="true">Members</div>
       <h2 class="title-line title-line--left">Members</h2>
       <div class="members-stage">
+        <input class="member-radio" type="radio" name="memberCard" id="member-1">
+        <input class="member-radio" type="radio" name="memberCard" id="member-2">
+        <input class="member-radio" type="radio" name="memberCard" id="member-3" checked>
+        <input class="member-radio" type="radio" name="memberCard" id="member-4">
+        <input class="member-radio" type="radio" name="memberCard" id="member-5">
+
         <div class="members-wrap">
-          <div class="member-card">
+          <label class="member-card" for="member-1">
             <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
             <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535350/gk14ujavleyemabqpvbw.webp" alt="OD, Rhythm Guitar">
-          </div>
-          <div class="member-card">
+          </label>
+          <label class="member-card" for="member-2">
             <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
             <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535348/onw135qzcnygegqnqcbd.webp" alt="Duoduo, Bass">
-          </div>
-          <div class="member-card">
+          </label>
+          <label class="member-card" for="member-3">
             <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
             <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535351/oljw1nivutpelqa7kitl.webp" alt="Yifu, Vocal">
-          </div>
-          <div class="member-card">
+          </label>
+          <label class="member-card" for="member-4">
             <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
             <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535349/dmntlxcljkqiuh0obnix.webp" alt="Laoding, Lead Guitar">
-          </div>
-          <div class="member-card">
+          </label>
+          <label class="member-card" for="member-5">
             <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
             <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535348/kuh6a8drulh7e83erpke.webp" alt="Haipeng, Drums">
-          </div>
+          </label>
         </div>
 
-        <button class="members-nav members-nav--prev" type="button" id="membersPrev" aria-label="上一个成员">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
-        </button>
-        <button class="members-nav members-nav--next" type="button" id="membersNext" aria-label="下一个成员">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
-        </button>
-      </div>
+        <div class="members-navs members-navs--1">
+          <label class="members-nav members-nav--prev" for="member-5" aria-label="上一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="members-nav members-nav--next" for="member-2" aria-label="下一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
+        <div class="members-navs members-navs--2">
+          <label class="members-nav members-nav--prev" for="member-1" aria-label="上一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="members-nav members-nav--next" for="member-3" aria-label="下一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
+        <div class="members-navs members-navs--3">
+          <label class="members-nav members-nav--prev" for="member-2" aria-label="上一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="members-nav members-nav--next" for="member-4" aria-label="下一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
+        <div class="members-navs members-navs--4">
+          <label class="members-nav members-nav--prev" for="member-3" aria-label="上一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="members-nav members-nav--next" for="member-5" aria-label="下一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
+        <div class="members-navs members-navs--5">
+          <label class="members-nav members-nav--prev" for="member-4" aria-label="上一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="members-nav members-nav--next" for="member-1" aria-label="下一个成员"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
     </section>
 
     <section id="genre" class="snap-section">
@@ -672,7 +691,18 @@
       </div>
 
       <div class="live-stage">
-        <div class="live-viewport" role="group" aria-roledescription="carousel" aria-label="Live 现场视频">
+        <div class="live-navs live-navs--1">
+          <label class="live-nav live-nav--prev" for="live-3" aria-label="上一个视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="live-nav live-nav--next" for="live-2" aria-label="下一个视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
+        <div class="live-navs live-navs--2">
+          <label class="live-nav live-nav--prev" for="live-1" aria-label="上一个视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="live-nav live-nav--next" for="live-3" aria-label="下一个视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>
+        <div class="live-navs live-navs--3">
+          <label class="live-nav live-nav--prev" for="live-2" aria-label="上一个视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></label>
+          <label class="live-nav live-nav--next" for="live-1" aria-label="下一个视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></label>
+        </div>        <div class="live-viewport" role="group" aria-roledescription="carousel" aria-label="Live 现场视频">
           <div class="live-track" id="liveTrack">
             <div class="live-slide live-slide--1" role="group" aria-roledescription="slide" aria-label="1 / 3">
               <header class="live-slide-head">
@@ -686,12 +716,6 @@
                         scrolling="no" frameborder="0" framespacing="0" referrerpolicy="no-referrer"
                         allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true"></iframe>
               </div>
-              <label class="live-nav live-nav--prev" for="live-3" aria-label="上一个视频">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
-              </label>
-              <label class="live-nav live-nav--next" for="live-2" aria-label="下一个视频">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
-              </label>
             </div>
             <div class="live-slide live-slide--2" role="group" aria-roledescription="slide" aria-label="2 / 3">
               <header class="live-slide-head">
@@ -705,12 +729,6 @@
                         scrolling="no" frameborder="0" framespacing="0" referrerpolicy="no-referrer"
                         allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true"></iframe>
               </div>
-              <label class="live-nav live-nav--prev" for="live-1" aria-label="上一个视频">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
-              </label>
-              <label class="live-nav live-nav--next" for="live-3" aria-label="下一个视频">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
-              </label>
             </div>
             <div class="live-slide live-slide--3" role="group" aria-roledescription="slide" aria-label="3 / 3">
               <header class="live-slide-head">
@@ -724,12 +742,6 @@
                         scrolling="no" frameborder="0" framespacing="0" referrerpolicy="no-referrer"
                         allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true"></iframe>
               </div>
-              <label class="live-nav live-nav--prev" for="live-2" aria-label="上一个视频">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
-              </label>
-              <label class="live-nav live-nav--next" for="live-1" aria-label="下一个视频">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
-              </label>
             </div>
           </div>
         </div>
@@ -1049,7 +1061,5 @@
     <p>All visual, audio and video materials belong to their respective copyright holders, used for portfolio demonstration only.</p>
     <p>Design &amp; Development: LXiao0717</p>
   </footer>
-
-  <script src="./main.js" defer></script>
 </body>
 </html>
