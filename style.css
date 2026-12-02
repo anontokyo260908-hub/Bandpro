@@ -1523,9 +1523,9 @@ h2 {
 }
 
 .gallery-outer {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
+  overflow: hidden;
+  /* 给右下黄色阴影留空间，避免被裁 */
+  padding-bottom: 20px;
 }
 
 .gallery-outer::-webkit-scrollbar {
@@ -1534,17 +1534,29 @@ h2 {
 
 .gallery-wrap {
   display: flex;
-  gap: 2rem;
+  align-items: flex-start;
+  gap: 0;
+  width: max-content;
+  animation: marqueeX 30s linear infinite;
+}
+
+.gallery-outer:hover .gallery-wrap,
+.gallery-outer:focus-within .gallery-wrap {
+  animation-play-state: paused;
 }
 
 .gallery-item {
+  display: block;
   flex: 0 0 26vh;
   height: 42vh;
+  margin-right: 2rem;
   overflow: hidden;
-  transition: 0.3s ease;
+  /* 平时阴影偏移为 0，完全被图片盖住 */
+  box-shadow: 0 0 0 #fff500;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.gallery-item:nth-child(even) {
+.gallery-item:nth-child(2n) {
   margin-top: 5vh;
 }
 
@@ -1555,9 +1567,59 @@ h2 {
   user-select: none;
 }
 
+/* 悬停：图片上移、阴影往右下露出来 */
 .gallery-item:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(255, 255, 255, 0.12);
+  box-shadow: 12px 20px 0 #fff500;
+}
+
+/* 点击放大：黑色遮罩 + 原图居中放大（不带票根样式） */
+.gallery-zoom {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5%;
+  background-color: rgba(0, 0, 0, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.gallery-zoom:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gallery-zoom img {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.gallery-zoom-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.gallery-zoom-close {
+  position: absolute;
+  top: 3vh;
+  right: 5%;
+  color: #ffffff;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 2;
+}
+
+.gallery-zoom-close:hover,
+.gallery-zoom-close:focus-visible {
+  color: #fff500;
 }
 
 /* ---------- Shows ---------- */
@@ -1596,7 +1658,7 @@ h2 {
   align-items: flex-start;
   gap: 0;
   width: max-content;
-  animation: showsMarquee 30s linear infinite;
+  animation: marqueeX 30s linear infinite;
 }
 
 /* 悬停或用键盘聚焦时暂停 */
@@ -1605,7 +1667,7 @@ h2 {
   animation-play-state: paused;
 }
 
-@keyframes showsMarquee {
+@keyframes marqueeX {
   from {
     transform: translateX(0);
   }
@@ -1615,7 +1677,8 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shows-wrap {
+  .shows-wrap,
+  .gallery-wrap {
     animation: none;
   }
 }
@@ -1669,7 +1732,8 @@ h2 {
     animation: none;
   }
 
-  /* 跑马灯用的重复海报在手机端不显示，保持原来的 6 张 */
+  /* 跑马灯用的重复内容在手机端不显示，保持原来的数量 */
+  .gallery-item[aria-hidden="true"],
   .shows-item[aria-hidden="true"] {
     display: none;
   }
