@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Psycho Nurses</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-logo">
+        <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791536466/wtgsrsclboe7sp8jphtv.webp" alt="BerlinPsychoNurses logo">
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <a class="nav-toggle nav-open" href="#navMenu" aria-label="打开菜单" aria-controls="navLinks">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect class="bar bar-1" x="3" y="6" width="18" height="2.2" rx="1.1"/>
+            <rect class="bar bar-2" x="3" y="11" width="18" height="2.2" rx="1.1"/>
+            <rect class="bar bar-3" x="3" y="16" width="18" height="2.2" rx="1.1"/>
+          </svg>
+        </a>
+        <a class="nav-toggle nav-close" href="#navClosed" aria-label="关闭菜单">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect class="bar bar-1" x="3" y="6" width="18" height="2.2" rx="1.1"/>
+            <rect class="bar bar-2" x="3" y="11" width="18" height="2.2" rx="1.1"/>
+            <rect class="bar bar-3" x="3" y="16" width="18" height="2.2" rx="1.1"/>
+          </svg>
+        </a>
+        <a class="nav-backdrop" href="#navClosed" aria-hidden="true" tabindex="-1"></a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#members">Members</a></li>
+          <li><a href="#genre">Genre</a></li>
+          <li><a href="#discography">Discography</a></li>
+          <li><a href="#live">Live</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#shows">Shows</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="top-banner" class="snap-section">
+      <h1>Berlin Psycho Nurses</h1>
+      <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535171/n5svmc6f4ngetovicfqt.webp" alt="Berlin Psycho Nurses">
+    </section>
+
+    <section id="profile" class="snap-section">
+      <div class="decor decor-left" aria-hidden="true">Profile</div>
+      <h2 class="profile-main-title title-line title-line--right">Profile</h2>
+      <div class="profile-wrap">
+        <div class="profile-content">
+          <div class="profile-img-box">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535103/lvhe1brdcn65ezbyvo6w.webp" alt="Berlin Psycho Nurses 乐队合照">
+            <div class="decor decor-profile-img" aria-hidden="true">Profile</div>
+          </div>
+          <div class="profile-text">
+            <h3>Berlin Psycho Nurses<br>柏林护士</h3>
+            <p>A native Changsha post-punk band formed in September 2017 and signed to Chitong Music.</p>
+            <p>The band boasts a striking sense of contrast. Nearly all their lyrics are in English, and they excel at crafting a noir-film narrative atmosphere. In 2023, they participated in The Big Band Season 3, eventually securing a spot in the HOT5, rising from Changsha’s underground scene to the national indie music spotlight.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="members" class="snap-section">
+      <div class="decor decor-right" aria-hidden="true">Members</div>
+      <h2 class="title-line title-line--left">Members</h2>
+      <div class="members-stage">
+        <div class="members-wrap">
+          <div class="member-card">
+            <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
+            <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535350/gk14ujavleyemabqpvbw.webp" alt="OD, Rhythm Guitar">
+          </div>
+          <div class="member-card">
+            <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
+            <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535348/onw135qzcnygegqnqcbd.webp" alt="Duoduo, Bass">
+          </div>
+          <div class="member-card">
+            <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
+            <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535351/oljw1nivutpelqa7kitl.webp" alt="Yifu, Vocal">
+          </div>
+          <div class="member-card">
+            <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
+            <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535349/dmntlxcljkqiuh0obnix.webp" alt="Laoding, Lead Guitar">
+          </div>
+          <div class="member-card">
+            <img class="card-bg-yellow" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535459/uwcxxqy1ye0qwgecsrio.webp" alt="yellow shape">
+            <img class="card-portrait" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535348/kuh6a8drulh7e83erpke.webp" alt="Haipeng, Drums">
+          </div>
+        </div>
+
+        <button class="members-nav members-nav--prev" type="button" id="membersPrev" aria-label="上一个成员">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+        </button>
+        <button class="members-nav members-nav--next" type="button" id="membersNext" aria-label="下一个成员">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="genre" class="snap-section">
+      <div class="decor decor-left" aria-hidden="true">Genre</div>
+      <div class="genre-inner">
+        <h2 class="title-line title-line--left">Genre</h2>
+
+        <div class="genre-visual" aria-hidden="true">
+          <div class="genre-carousel">
+            <div class="carousel-inner">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535437/cjd0k9vrm4m0mg0flsiu.webp" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535439/rxopfrhjidhytnkcuddg.webp" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534446/khqyyibvk7cfho9w5xgo.webp" alt="band live">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535437/cjd0k9vrm4m0mg0flsiu.webp" alt="band live">
+            </div>
+          </div>
+        </div>
+
+        <div class="genre-wrap">
+          <div class="genre-text">
+            <p>Berlin Psycho Nurses break away from the raw decadence of traditional post-punk. They build a noir-like suspenseful soundscape with calm, unrelenting and slowly intensifying grooves. Their semi-spoken narrative vocals are detached and restrained, rejecting explosive outbursts. They narrate urban fables within an elegant, cold atmosphere, forging a one-of-a-kind "polite post-punk" aesthetic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="discography" class="snap-section">
+      <div class="decor decor-flat decor-flat--right" aria-hidden="true">Discography</div>
+      <h2 class="title-line title-line--left">Discography</h2>
+
+      <div class="record-player" id="recordPlayer">
+        <a class="player-close" href="#discography" aria-label="关闭播放器">×</a>
+
+        <div class="album-content" id="album-0" data-index="0">
+          <a class="album-nav album-nav--prev" href="#album-9" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-1" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=3322776984&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Thistles"></iframe>
+          </div>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535453/srohexl26ximjzjvriqn.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Thistles（荆棘）</span>
+              <span class="track-time">03:14</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="album-content" id="album-1" data-index="1">
+          <a class="album-nav album-nav--prev" href="#album-0" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-2" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=3452452017&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Legilimens"></iframe>
+          </div>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535285/nu7xd2nnphdnv2cianbm.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Legilimens</span>
+              <span class="track-time">03:14</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="album-content" id="album-2" data-index="2">
+          <a class="album-nav album-nav--prev" href="#album-1" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-3" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=2611580402&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Welcome To The Palace"></iframe>
+          </div>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/teobklhmgpe5b1koxwcl.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Welcome To The Palace</span>
+              <span class="track-time">06:25</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="album-content" id="album-3" data-index="3">
+          <a class="album-nav album-nav--prev" href="#album-2" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-4" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=2608782107&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Giselle"></iframe>
+          </div>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535271/ogbrxzxlzuwky5dinfhw.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Giselle（吉赛尔）</span>
+              <span class="track-time">07:46</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="album-content" id="album-4" data-index="4">
+          <a class="album-nav album-nav--prev" href="#album-3" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-5" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=3452449133&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Philip Marlowe"></iframe>
+          </div>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535398/rtccmr01lsxccicmu46z.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Philip Marlowe</span>
+              <span class="track-time">06:09</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="album-content" id="album-5" data-index="5">
+          <a class="album-nav album-nav--prev" href="#album-4" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-6" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/fydev3ufmwyxrwliyunz.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+
+          <input type="radio" class="track-radio" name="album5" id="a5-1" checked>
+
+          <ul class="track-list">
+            <li class="track-item">
+              <label for="a5-1">
+                <span class="track-name">Oceanscapes</span>
+                <span class="track-time">05:25</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a5-2">
+                <span class="track-name">Elizabeth Town</span>
+                <span class="track-time">03:57</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a5-3">
+                <span class="track-name">Psychotic Whispery</span>
+                <span class="track-time">05:59</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a5-4">
+                <span class="track-name">Cloudy Bay</span>
+                <span class="track-time">03:40</span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="track-players">
+            <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                      src="https://music.163.com/outchain/player?type=2&amp;id=1996628115&amp;auto=0&amp;height=66"
+                      title="网易云音乐试听：Oceanscapes"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="album-content" id="album-6" data-index="6">
+          <a class="album-nav album-nav--prev" href="#album-5" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-7" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233740/pumfhembh2ryvjopsdv6.png" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+
+          <input type="radio" class="track-radio" name="album6" id="a6-1" checked>
+
+          <ul class="track-list">
+            <li class="track-item">
+              <label for="a6-1">
+                <span class="track-name">Here Comes The Gangster</span>
+                <span class="track-time">04:33</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-2">
+                <span class="track-name">Fraud</span>
+                <span class="track-time">02:47</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-3">
+                <span class="track-name">Bullitt</span>
+                <span class="track-time">03:50</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-4">
+                <span class="track-name">Winter</span>
+                <span class="track-time">03:37</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-5">
+                <span class="track-name">The Golden Snake Will Go Out of The Hole</span>
+                <span class="track-time">03:16</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-6">
+                <span class="track-name">Kite</span>
+                <span class="track-time">04:07</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-7">
+                <span class="track-name">Battle Song</span>
+                <span class="track-time">04:01</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-8">
+                <span class="track-name">Air France</span>
+                <span class="track-time">03:58</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-9">
+                <span class="track-name">Green Eyes</span>
+                <span class="track-time">03:12</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-10">
+                <span class="track-name">Bangkok Girl</span>
+                <span class="track-time">04:26</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a6-11">
+                <span class="track-name">Blade Of Anchor</span>
+                <span class="track-time">05:32</span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="track-players">
+            <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                      src="https://music.163.com/outchain/player?type=2&amp;id=1489330795&amp;auto=0&amp;height=66"
+                      title="网易云音乐试听：Here Comes The Gangster"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="album-content" id="album-7" data-index="7">
+          <a class="album-nav album-nav--prev" href="#album-6" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-8" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535276/xcot2xl7oeq6oef9xppc.webp" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+
+          <input type="radio" class="track-radio" name="album7" id="a7-1" checked>
+          <input type="radio" class="track-radio" name="album7" id="a7-2">
+          <input type="radio" class="track-radio" name="album7" id="a7-3">
+          <input type="radio" class="track-radio" name="album7" id="a7-4">
+
+          <ul class="track-list">
+            <li class="track-item">
+              <label for="a7-1">
+                <span class="track-name">Battle Song</span>
+                <span class="track-time">04:27</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a7-2">
+                <span class="track-name">Bullitt</span>
+                <span class="track-time">03:52</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a7-3">
+                <span class="track-name">Air France</span>
+                <span class="track-time">03:58</span>
+              </label>
+            </li>
+            <li class="track-item">
+              <label for="a7-4">
+                <span class="track-name">Bangkok Girl</span>
+                <span class="track-time">05:07</span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="track-players">
+            <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                      src="https://music.163.com/outchain/player?type=2&amp;id=1494544998&amp;auto=0&amp;height=66"
+                      title="网易云音乐试听：Battle Song"></iframe>
+            </div>
+            <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                      src="https://music.163.com/outchain/player?type=2&amp;id=1494544995&amp;auto=0&amp;height=66"
+                      title="网易云音乐试听：Bullitt"></iframe>
+            </div>
+            <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                      src="https://music.163.com/outchain/player?type=2&amp;id=1494544999&amp;auto=0&amp;height=66"
+                      title="网易云音乐试听：Air France"></iframe>
+            </div>
+            <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                      src="https://music.163.com/outchain/player?type=2&amp;id=1494549365&amp;auto=0&amp;height=66"
+                      title="网易云音乐试听：Bangkok Girl"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="album-content" id="album-8" data-index="8">
+          <a class="album-nav album-nav--prev" href="#album-7" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-9" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233738/n9xle0luu6cwex7limhx.jpg" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Genesis (pt.1)（创世纪 pt.1）</span>
+              <span class="track-time">03:58</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">Genesis (pt.2)（创世纪 pt.2）</span>
+              <span class="track-time">04:18</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">Empire of Ants（蚂蚁帝国）</span>
+              <span class="track-time">03:50</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">The Duke（公爵）</span>
+              <span class="track-time">04:04</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">Legilimens（不在场证明）</span>
+              <span class="track-time">03:13</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">Philip Marlowe（菲利普马洛）</span>
+              <span class="track-time">05:49</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">The Windmill（风车）</span>
+              <span class="track-time">05:00</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">An Unscathed Flash Forward（美好的闪回）</span>
+              <span class="track-time">04:22</span>
+            </li>
+            <li class="track-item">
+              <span class="track-name">Mars（火星）</span>
+              <span class="track-time">06:59</span>
+            </li>
+          </ul>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=3452449132&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Genesis (pt.1)"></iframe>
+          </div>
+        </div>
+
+        <div class="album-content" id="album-9" data-index="9">
+          <a class="album-nav album-nav--prev" href="#album-8" aria-label="上一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></a>
+          <a class="album-nav album-nav--next" href="#album-0" aria-label="下一张专辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></a>
+          <div class="record-disc" role="button" tabindex="0" aria-label="Play or pause">
+            <img class="record-cover" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233744/fu7a7oh0xcw2wb1d31ql.jpg" alt="album cover">
+            <div class="record-tonearm"></div>
+          </div>
+          <ul class="track-list">
+            <li class="track-item">
+              <span class="track-name">Mars（火星）</span>
+              <span class="track-time">06:59</span>
+            </li>
+          </ul>
+          <div class="net-player"><span class="net-loading" aria-hidden="true">加载中<i></i><i></i><i></i></span>
+            <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+                    src="https://music.163.com/outchain/player?type=2&amp;id=3452452019&amp;auto=0&amp;height=66"
+                    title="网易云音乐试听：Mars"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="album-carousel">
+        <div class="album-names">
+          <a class="album-name-row" href="#album-7">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535276/xcot2xl7oeq6oef9xppc.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Hardcore Horse</span>
+              <span class="album-date">2018.04.18</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-6">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233740/pumfhembh2ryvjopsdv6.png" alt="">
+            <span class="album-text">
+              <span class="album-name">Berlin Psycho Nurses</span>
+              <span class="album-date">2020.11.12</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-5">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/fydev3ufmwyxrwliyunz.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Software Hellhole</span>
+              <span class="album-date">2022.11.09</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-4">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535398/rtccmr01lsxccicmu46z.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Philip Marlowe</span>
+              <span class="album-date">2023.09.28</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-3">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535271/ogbrxzxlzuwky5dinfhw.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Giselle</span>
+              <span class="album-date">2024.07.10</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-2">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/teobklhmgpe5b1koxwcl.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Welcome To The Palace</span>
+              <span class="album-date">2024.07.19</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-1">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535285/nu7xd2nnphdnv2cianbm.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Legilimens</span>
+              <span class="album-date">2024.10.30</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-0">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535453/srohexl26ximjzjvriqn.webp" alt="">
+            <span class="album-text">
+              <span class="album-name">Thistles</span>
+              <span class="album-date">2025.11.29</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-9">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233744/fu7a7oh0xcw2wb1d31ql.jpg" alt="">
+            <span class="album-text">
+              <span class="album-name">Mars</span>
+              <span class="album-date">2026.09.21</span>
+            </span>
+          </a>
+          <a class="album-name-row" href="#album-8">
+            <img class="album-thumb" src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233738/n9xle0luu6cwex7limhx.jpg" alt="">
+            <span class="album-text">
+              <span class="album-name">The Good, The Bad and The Tomorrow</span>
+              <span class="album-date">2026.10.23</span>
+            </span>
+          </a>
+        </div>
+        <div class="album-picks">
+        <div class="album-picks-track">
+          <a class="album-pick" id="pick-7" href="#album-7">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535276/xcot2xl7oeq6oef9xppc.webp" alt="Hardcore Horse">
+          </a>
+          <a class="album-pick" id="pick-6" href="#album-6">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233740/pumfhembh2ryvjopsdv6.png" alt="Berlin Psycho Nurses">
+          </a>
+          <a class="album-pick" id="pick-5" href="#album-5">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/fydev3ufmwyxrwliyunz.webp" alt="Software Hellhole">
+          </a>
+          <a class="album-pick" id="pick-4" href="#album-4">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535398/rtccmr01lsxccicmu46z.webp" alt="Philip Marlowe">
+          </a>
+          <a class="album-pick" id="pick-3" href="#album-3">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535271/ogbrxzxlzuwky5dinfhw.webp" alt="Giselle">
+          </a>
+          <a class="album-pick" id="pick-2" href="#album-2">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/teobklhmgpe5b1koxwcl.webp" alt="Welcome To The Palace">
+          </a>
+          <a class="album-pick" id="pick-1" href="#album-1">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535285/nu7xd2nnphdnv2cianbm.webp" alt="Legilimens">
+          </a>
+          <a class="album-pick" id="pick-0" href="#album-0">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535453/srohexl26ximjzjvriqn.webp" alt="Thistles">
+          </a>
+          <a class="album-pick" id="pick-9" href="#album-9">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233744/fu7a7oh0xcw2wb1d31ql.jpg" alt="Mars">
+          </a>
+          <a class="album-pick" id="pick-8" href="#album-8">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233738/n9xle0luu6cwex7limhx.jpg" alt="The Good, The Bad and The Tomorrow">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-7" href="#album-7">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535276/xcot2xl7oeq6oef9xppc.webp" alt="Hardcore Horse">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-6" href="#album-6">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233740/pumfhembh2ryvjopsdv6.png" alt="Berlin Psycho Nurses">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-5" href="#album-5">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/fydev3ufmwyxrwliyunz.webp" alt="Software Hellhole">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-4" href="#album-4">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535398/rtccmr01lsxccicmu46z.webp" alt="Philip Marlowe">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-3" href="#album-3">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535271/ogbrxzxlzuwky5dinfhw.webp" alt="Giselle">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-2" href="#album-2">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535455/teobklhmgpe5b1koxwcl.webp" alt="Welcome To The Palace">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-1" href="#album-1">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535285/nu7xd2nnphdnv2cianbm.webp" alt="Legilimens">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-0" href="#album-0">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535453/srohexl26ximjzjvriqn.webp" alt="Thistles">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-9" href="#album-9">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233744/fu7a7oh0xcw2wb1d31ql.jpg" alt="Mars">
+          </a>
+          <a class="album-pick" aria-hidden="true" tabindex="-1" id="pick-8" href="#album-8">
+            <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796233738/n9xle0luu6cwex7limhx.jpg" alt="The Good, The Bad and The Tomorrow">
+          </a>
+        </div>
+      </div>
+
+      </div>    </section>
+
+    <section class="live-section snap-section" id="live">
+      <div class="decor decor-flat decor-flat--right" aria-hidden="true">Live</div>
+      <h2 class="title-line title-line--left">Live</h2>
+
+      <!-- 视频标题：放在播放器上方居中，字号比底部来源标注大。
+           标题与副标题会跟着左右切换的视频一起换（见 main.js） -->
+      <div class="live-head">
+        <h3 class="live-title" id="liveTitle">Here comes the gangster</h3>
+        <p class="live-sub" id="liveSub">【柏林护士】乐队的夏天 3 · 纯享舞台</p>
+      </div>
+
+      <!-- B 站嵌入播放器轮播（共 3 个视频，左右按钮切换）
+
+           只给当前这一屏加载播放器：iframe 平时只写 data-src，
+           main.js 切到哪一屏才把 data-src 写进 src，同时清空其余 iframe 的 src。
+           这样既不会一开始就同时加载 3 个播放器，切走之后旧视频也不会继续出声。
+
+           1. src 用完整 https://，不用 // 协议相对地址
+              （用 // 时如果页面是 file:// 打开的，会变成 file://player.bilibili.com，直接失败）
+           2. referrerpolicy="no-referrer"：
+              B 站 playurl 接口对第三方 Referer 返回 403，
+              不带 Referer 或 Referer 为 player.bilibili.com 才是 200
+
+           as_wide=1  宽版播放器
+           danmaku=0  关弹幕
+           autoplay=0 不自动播放
+           high_quality=1 优先高清 -->
+      <div class="live-stage">
+        <button class="live-nav live-nav--prev" type="button" id="livePrev" aria-label="上一个视频" aria-controls="liveTrack">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+        </button>
+
+        <div class="live-viewport" role="group" aria-roledescription="carousel" aria-label="Live 现场视频">
+          <div class="live-track" id="liveTrack">
+            <div class="live-slide is-active"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="1 / 3"
+                 data-title="Here comes the gangster"
+                 data-sub="【柏林护士】乐队的夏天 3 · 纯享舞台"
+                 data-href="https://www.bilibili.com/video/BV1wh4y1P74F/"
+                 data-source="bilibili · 柏林护士乐队">
+              <header class="live-slide-head">
+                <h3 class="live-slide-title">Here comes the gangster</h3>
+                <p class="live-slide-sub">【柏林护士】乐队的夏天 3 · 纯享舞台</p>
+                <a class="live-slide-source" href="https://www.bilibili.com/video/BV1wh4y1P74F/" target="_blank" rel="noopener noreferrer">Video via bilibili · 柏林护士乐队</a>
+              </header>
+              <div class="live-frame">
+                <iframe
+                  src="https://player.bilibili.com/player.html?bvid=BV1wh4y1P74F&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
+                  title="【柏林护士】Here comes the gangster · 乐队的夏天3"
+                  scrolling="no"
+                  frameborder="0"
+                  framespacing="0"
+                  referrerpolicy="no-referrer"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen="true">
+                </iframe>
+              </div>
+            </div>
+
+            <div class="live-slide"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="2 / 3"
+                 data-title="Philip Marlowe"
+                 data-sub="4K版【柏林护士】wink to music 2023"
+                 data-href="https://www.bilibili.com/video/BV1Vg4y117Tv/"
+                 data-source="bilibili · 为何ForWhy">
+              <header class="live-slide-head">
+                <h3 class="live-slide-title">Philip Marlowe</h3>
+                <p class="live-slide-sub">4K版【柏林护士】wink to music 2023</p>
+                <a class="live-slide-source" href="https://www.bilibili.com/video/BV1Vg4y117Tv/" target="_blank" rel="noopener noreferrer">Video via bilibili · 为何ForWhy</a>
+              </header>
+              <div class="live-frame">
+                <iframe
+                  data-src="https://player.bilibili.com/player.html?bvid=BV1Vg4y117Tv&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
+                  title="4K版【柏林护士】《Philip Marlowe》wink to music 2023"
+                  scrolling="no"
+                  frameborder="0"
+                  framespacing="0"
+                  referrerpolicy="no-referrer"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen="true">
+                </iframe>
+              </div>
+            </div>
+
+            <div class="live-slide"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="3 / 3"
+                 data-title="Legilimens"
+                 data-sub="4K版【柏林护士】Live in NanJing 2023"
+                 data-href="https://www.bilibili.com/video/BV1LpamzRE4V/"
+                 data-source="bilibili · 为何ForWhy">
+              <header class="live-slide-head">
+                <h3 class="live-slide-title">Legilimens</h3>
+                <p class="live-slide-sub">4K版【柏林护士】Live in NanJing 2023</p>
+                <a class="live-slide-source" href="https://www.bilibili.com/video/BV1LpamzRE4V/" target="_blank" rel="noopener noreferrer">Video via bilibili · 为何ForWhy</a>
+              </header>
+              <div class="live-frame">
+                <iframe
+                  data-src="https://player.bilibili.com/player.html?bvid=BV1LpamzRE4V&page=1&high_quality=1&danmaku=0&autoplay=0&as_wide=1"
+                  title="4K版【柏林护士】《Legilimens》Live in NanJing 2023"
+                  scrolling="no"
+                  frameborder="0"
+                  framespacing="0"
+                  referrerpolicy="no-referrer"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen="true">
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="live-nav live-nav--next" type="button" id="liveNext" aria-label="下一个视频" aria-controls="liveTrack">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+        </button>
+      </div>
+
+      <p class="live-source">
+        <span class="live-count" id="liveCount">01 / 03</span>
+        <span class="live-sep" aria-hidden="true">·</span>
+        Video via <a id="liveLink" href="https://www.bilibili.com/video/BV1wh4y1P74F/" target="_blank" rel="noopener noreferrer">bilibili · 柏林护士乐队</a>
+      </p>
+    </section>
+
+    <section class="gallery-section snap-section" id="gallery">
+      <div class="decor decor-flat decor-flat--left" aria-hidden="true">Gallery</div>
+      <div class="gallery-inner">
+        <h2 class="gallery-title title-line title-line--right">Gallery</h2>
+        <div class="gallery-outer">
+          <div class="gallery-wrap">
+            <a class="gallery-item" href="#galleryZoom-1"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534446/khqyyibvk7cfho9w5xgo.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-2"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534793/mg9k3iaxtund74t4ifbg.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-3"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535028/ubggrol2jq1p4abxhcvc.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-4"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535039/eaf4jrhgqhpploizmqef.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-5"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535037/usx4u5fgqvwnoongjxdy.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-6"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/q7rdlgknwdjjmreao3iu.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-7"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/rmv0lcuepvzr1kazvrvu.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-8"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/jj2f8vmqycd7b6jv78o9.webp" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-9"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235164/l7wbosvzngkw2usvbguv.jpg" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-10"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235163/sc1xvbpv8tyzphsghuly.jpg" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-11"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235163/lwqftsz2zz0mf6w3inls.jpg" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-12"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235162/z3jhzdlt1lstxcveflai.jpg" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-13"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235162/gwf199m3mflxtq2neprj.jpg" alt="live photo"></a>
+            <a class="gallery-item" href="#galleryZoom-14"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235070/zx19idl12tcsjuouycvn.jpg" alt="live photo"></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-1"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534446/khqyyibvk7cfho9w5xgo.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-2"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534793/mg9k3iaxtund74t4ifbg.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-3"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535028/ubggrol2jq1p4abxhcvc.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-4"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535039/eaf4jrhgqhpploizmqef.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-5"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535037/usx4u5fgqvwnoongjxdy.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-6"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/q7rdlgknwdjjmreao3iu.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-7"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/rmv0lcuepvzr1kazvrvu.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-8"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/jj2f8vmqycd7b6jv78o9.webp" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-9"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235164/l7wbosvzngkw2usvbguv.jpg" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-10"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235163/sc1xvbpv8tyzphsghuly.jpg" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-11"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235163/lwqftsz2zz0mf6w3inls.jpg" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-12"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235162/z3jhzdlt1lstxcveflai.jpg" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-13"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235162/gwf199m3mflxtq2neprj.jpg" alt=""></a>
+            <a class="gallery-item" aria-hidden="true" tabindex="-1" href="#galleryZoom-14"><img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235070/zx19idl12tcsjuouycvn.jpg" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shows-section snap-section" id="shows">
+      <div class="decor decor-flat decor-flat--right" aria-hidden="true">Shows</div>
+      <div class="shows-inner">
+        <h2 class="shows-title title-line title-line--left">Shows</h2>
+        <div class="shows-outer">
+          <div class="shows-wrap">
+            <a class="shows-item" href="#showModal-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535442/icmlqjgbvcqyq1ssroqd.webp" alt="show poster">
+            </a>
+            <a class="shows-item" href="#showModal-2">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535443/pph7uke4hmy6f79rwev8.webp" alt="show poster">
+            </a>
+            <a class="shows-item" href="#showModal-3">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535446/sqx3otdk0g1q1n9mk5a9.webp" alt="show poster">
+            </a>
+             <a class="shows-item" href="#showModal-4">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535447/lg7ovkquzugwawygu0fb.webp" alt="show poster">
+            </a>
+             <a class="shows-item" href="#showModal-5">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535447/swag4ddy38yuj4v69ek9.webp" alt="show poster">
+            </a>
+             <a class="shows-item" href="#showModal-6">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535449/ylxvcq9vu6ajqlogcl2l.webp" alt="show poster">
+            </a>
+
+            <!-- 以下为复制的一份，用于无缝循环滚动；读屏和键盘跳过 -->
+            <a class="shows-item" href="#showModal-1" aria-hidden="true" tabindex="-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535442/icmlqjgbvcqyq1ssroqd.webp" alt="">
+            </a>
+            <a class="shows-item" href="#showModal-2" aria-hidden="true" tabindex="-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535443/pph7uke4hmy6f79rwev8.webp" alt="">
+            </a>
+            <a class="shows-item" href="#showModal-3" aria-hidden="true" tabindex="-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535446/sqx3otdk0g1q1n9mk5a9.webp" alt="">
+            </a>
+            <a class="shows-item" href="#showModal-4" aria-hidden="true" tabindex="-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535447/lg7ovkquzugwawygu0fb.webp" alt="">
+            </a>
+            <a class="shows-item" href="#showModal-5" aria-hidden="true" tabindex="-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535447/swag4ddy38yuj4v69ek9.webp" alt="">
+            </a>
+            <a class="shows-item" href="#showModal-6" aria-hidden="true" tabindex="-1">
+              <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535449/ylxvcq9vu6ajqlogcl2l.webp" alt="">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="show-modal" id="showModal-1">
+    <div class="show-modal-inner">
+      <a class="modal-close" href="#shows">×</a>
+      <div class="modal-content">
+        <div class="modal-poster">
+          <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535442/icmlqjgbvcqyq1ssroqd.webp" alt="演出海报">
+        </div>
+        <div class="modal-text">
+          <h3>/BerlinPsychoNurses/<br>柏林护士<br>2026「Rolling」双城演出</h3>
+          <p>5.23 / 新乡·永无岛艺术空间 @SUBARK</p>
+          <p>5.24 / 武汉回授 TheFeedback</p>
+          <div class="ticket-info">
+            <p>预售票 108</p>
+            <p>全价票 138</p>
+            <p>双人票 208</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-side-text">Shows</div>
+    </div>
+  </div>
+
+  <div class="show-modal" id="showModal-2">
+    <div class="show-modal-inner">
+      <a class="modal-close" href="#shows">×</a>
+      <div class="modal-content">
+        <div class="modal-poster">
+          <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535443/pph7uke4hmy6f79rwev8.webp" alt="演出海报">
+        </div>
+        <div class="modal-text">
+          <h3>/BerlinPsychoNurses/<br>柏林护士<br>2026「Rolling」双城演出</h3>
+          <p>5.23 / 新乡·永无岛艺术空间 @SUBARK</p>
+          <p>5.24 / 武汉回授 TheFeedback</p>
+          <div class="ticket-info">
+            <p>预售票 108</p>
+            <p>全价票 138</p>
+            <p>双人票 208</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-side-text">Shows</div>
+    </div>
+  </div>
+
+  <div class="show-modal" id="showModal-3">
+    <div class="show-modal-inner">
+      <a class="modal-close" href="#shows">×</a>
+      <div class="modal-content">
+        <div class="modal-poster">
+          <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535446/sqx3otdk0g1q1n9mk5a9.webp" alt="演出海报">
+        </div>
+        <div class="modal-text">
+          <h3>/BerlinPsychoNurses/<br>柏林护士<br>2026「Rolling」双城演出</h3>
+          <p>5.23 / 新乡·永无岛艺术空间 @SUBARK</p>
+          <p>5.24 / 武汉回授 TheFeedback</p>
+          <div class="ticket-info">
+            <p>预售票 108</p>
+            <p>全价票 138</p>
+            <p>双人票 208</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-side-text">Shows</div>
+    </div>
+  </div>
+
+  <div class="show-modal" id="showModal-4">
+    <div class="show-modal-inner">
+      <a class="modal-close" href="#shows">×</a>
+      <div class="modal-content">
+        <div class="modal-poster">
+          <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535447/lg7ovkquzugwawygu0fb.webp" alt="演出海报">
+        </div>
+        <div class="modal-text">
+          <h3>/BerlinPsychoNurses/<br>柏林护士<br>2026「Rolling」双城演出</h3>
+          <p>5.23 / 新乡·永无岛艺术空间 @SUBARK</p>
+          <p>5.24 / 武汉回授 TheFeedback</p>
+          <div class="ticket-info">
+            <p>预售票 108</p>
+            <p>全价票 138</p>
+            <p>双人票 208</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-side-text">Shows</div>
+    </div>
+  </div>
+
+  <div class="show-modal" id="showModal-5">
+    <div class="show-modal-inner">
+      <a class="modal-close" href="#shows">×</a>
+      <div class="modal-content">
+        <div class="modal-poster">
+          <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535447/swag4ddy38yuj4v69ek9.webp" alt="演出海报">
+        </div>
+        <div class="modal-text">
+          <h3>/BerlinPsychoNurses/<br>柏林护士<br>2026「Rolling」双城演出</h3>
+          <p>5.23 / 新乡·永无岛艺术空间 @SUBARK</p>
+          <p>5.24 / 武汉回授 TheFeedback</p>
+          <div class="ticket-info">
+            <p>预售票 108</p>
+            <p>全价票 138</p>
+            <p>双人票 208</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-side-text">Shows</div>
+    </div>
+  </div>
+
+  <div class="show-modal" id="showModal-6">
+    <div class="show-modal-inner">
+      <a class="modal-close" href="#shows">×</a>
+      <div class="modal-content">
+        <div class="modal-poster">
+          <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535449/ylxvcq9vu6ajqlogcl2l.webp" alt="演出海报">
+        </div>
+        <div class="modal-text">
+          <h3>/BerlinPsychoNurses/<br>柏林护士<br>2026「Rolling」双城演出</h3>
+          <p>5.23 / 新乡·永无岛艺术空间 @SUBARK</p>
+          <p>5.24 / 武汉回授 TheFeedback</p>
+          <div class="ticket-info">
+            <p>预售票 108</p>
+            <p>全价票 138</p>
+            <p>双人票 208</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-side-text">Shows</div>
+    </div>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-1">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534446/khqyyibvk7cfho9w5xgo.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-2">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791534793/mg9k3iaxtund74t4ifbg.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-3">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535028/ubggrol2jq1p4abxhcvc.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-4">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535039/eaf4jrhgqhpploizmqef.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-5">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535037/usx4u5fgqvwnoongjxdy.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-6">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/q7rdlgknwdjjmreao3iu.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-7">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/rmv0lcuepvzr1kazvrvu.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-8">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1791535038/jj2f8vmqycd7b6jv78o9.webp" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-9">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235164/l7wbosvzngkw2usvbguv.jpg" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-10">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235163/sc1xvbpv8tyzphsghuly.jpg" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-11">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235163/lwqftsz2zz0mf6w3inls.jpg" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-12">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235162/z3jhzdlt1lstxcveflai.jpg" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-13">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235162/gwf199m3mflxtq2neprj.jpg" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <div class="gallery-zoom" id="galleryZoom-14">
+    <a class="gallery-zoom-backdrop" href="#gallery" aria-label="关闭"></a>
+    <img src="https://res.cloudinary.com/nhy8dtin/image/upload/v1796235070/zx19idl12tcsjuouycvn.jpg" alt="live photo">
+    <a class="gallery-zoom-close" href="#gallery" aria-label="关闭">×</a>
+  </div>
+  <footer class="site-footer">
+    <p>© 2026 Berlin Psycho Nurses</p>
+    <p>This is a personal portfolio website, not the official site of the band.</p>
+    <p>All visual, audio and video materials belong to their respective copyright holders, used for portfolio demonstration only.</p>
+    <p>Design &amp; Development: LXiao0717</p>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>

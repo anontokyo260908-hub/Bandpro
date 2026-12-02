@@ -808,7 +808,7 @@ h2 {
 #discography {
   display: flex;
   flex-direction: column;
-  padding-block: 12vh 6vh;
+  padding-block: 12vh 2vh;
   background-color: #ffffff;
 }
 
@@ -826,7 +826,8 @@ h2 {
   flex: 1 1 auto;
   min-height: 0;
   margin-top: 2vh;
-  padding-block: 1rem 2vh;
+  /* 容器一直延伸到板块底部（越过衬字底边），上下用渐隐遮罩过渡 */
+  padding-block: 1rem 0;
   padding-left: 15%;
   gap: clamp(1.5rem, 4vw, 4rem);
   overflow: hidden;
@@ -848,15 +849,29 @@ h2 {
 }
 
 .album-name-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1.05vh 0;
-  border-bottom: 1px solid #ececec;
+  padding: 5vh 0 5vh 2.4rem;
+  border-left: 2px solid #e5e5e5;
   color: #000000;
   text-decoration: none;
 }
-.album-name-row:visited {
+
+.album-name-row::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background-color: #000000;
+}
+
+.album-name-row:visited {
   color: #000000;
 }
 
@@ -885,33 +900,49 @@ h2 {
   color: #9a9a9a;
 }
 
-/* 右：竖向唱片轮播（未选中灰色缩小，选中放大） */
+/* 右：竖向唱片轮播（和 Gallery 一样自动滚，只是方向向上；间距缩小呈层叠感） */
 .album-picks {
-  flex: 0 0 clamp(160px, 24vw, 360px);
+  flex: 0 0 clamp(280px, 40vw, 640px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  /* 往上顶到和标题顶部齐平 */
+  margin-top: -15vh;
+  /* 上下渐隐：滚动时唱片淡入淡出，而不是被硬切一刀 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
 
-.album-picks::-webkit-scrollbar {
-  display: none;
+.album-picks-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: marqueeY 48s linear infinite;
+}
+
+.album-picks:hover .album-picks-track,
+.album-picks:focus-within .album-picks-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeY {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 .album-pick {
+  position: relative;
   flex: 0 0 auto;
   display: block;
-  width: 76%;
+  width: clamp(190px, 30vh, 316px);
   aspect-ratio: 1;
-  margin: 1.8vh 0;
-  scroll-snap-align: center;
-  filter: grayscale(1);
-  opacity: 0.3;
-  transform: scale(0.55);
-  transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+  margin: -7vh 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .album-pick img {
@@ -920,12 +951,18 @@ h2 {
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  box-shadow: 0 0 0 6px #ffffff;
 }
 
-.album-pick:target {
-  filter: none;
-  opacity: 1;
-  transform: scale(1);
+.album-pick:hover {
+  transform: scale(1.14);
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-picks-track {
+    animation: none;
+  }
 }
 
 /* 手机 / 平板：回到竖向时间轴，右侧轮播隐藏，封面放进每一行 */
@@ -933,7 +970,7 @@ h2 {
   .album-carousel {
     flex-direction: column;
     gap: 0;
-    padding-left: 15%;
+    padding-left: 1.4rem;
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;
@@ -1145,7 +1182,12 @@ h2 {
   width: 100%;
   height: 66px;
   border: 0;
+  background-color: transparent;
 }
+
+
+
+
 
 /* 加载占位：垫在 iframe 后面，播放器画出来后就被盖住 */
 .net-loading {
