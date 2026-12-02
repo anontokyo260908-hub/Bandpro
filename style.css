@@ -347,10 +347,12 @@ h2 {
   height: auto;
 }
 
-/* ---------- 灰色衬字 ---------- */
-
+/* ---------- 灰色衬字 ----------
+   统一贴页面底部 5%：用竖排 + 180° 翻转代替旋转 -90°，
+   这样 bottom 就是视觉底边，左右两侧的衬字都能对齐同一条底线 */
 .decor {
   position: absolute;
+  bottom: 5vh;
   font-size: var(--decor-size);
   font-weight: 900;
   line-height: 1;
@@ -361,20 +363,38 @@ h2 {
   pointer-events: none;
   user-select: none;
   z-index: -1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .decor-left {
   left: 0;
-  bottom: 6vh;
-  transform-origin: left top;
-  transform: rotate(-90deg);
 }
 
 .decor-right {
   right: 5%;
-  top: 12vh;
-  transform-origin: right bottom;
-  transform: rotate(-90deg);
+}
+
+/* 横向衬字（Discography / Live / Gallery / Shows）：
+   放在标题的相反一侧、距边 5%，底边同样距页面底部 5%。
+   z-index 设为 0：这几个板块自带背景色，-1 会被背景盖住 */
+.decor-flat {
+  writing-mode: horizontal-tb;
+  transform: none;
+  z-index: 0;
+}
+
+.decor-flat--right {
+  right: 5%;
+}
+
+.decor-flat--left {
+  left: 5%;
+}
+
+/* 简介区手机端专用衬字：电脑端隐藏 */
+.decor-profile-img {
+  display: none;
 }
 
 /* ---------- Profile ---------- */
@@ -670,7 +690,10 @@ h2 {
 }
 
 .genre-text {
-  max-width: 42%;
+  /* 文字宽度自适应：右缘停在圆盘左缘再往左 5% 处。
+     换算成容器内容宽的比例 = 35.5% ÷ 85.5% ≈ 41.5%
+     （版心 90%，文字左内边距 5%，圆盘从页面 50% 处开始） */
+  width: 41.5%;
   position: relative;
   z-index: 3;
 }
@@ -681,7 +704,7 @@ h2 {
   letter-spacing: -0.01em;
 }
 
-/* 图片区：绝对定位铺满板块，圆盘从右侧出界 */
+/* 图片区：绝对定位铺满板块，圆盘从左缘 50% 处开始、向右出界 */
 .genre-visual {
   position: absolute;
   inset: 0;
@@ -694,7 +717,8 @@ h2 {
   --circle: max(760px, 115vh);
   position: absolute;
   top: 50%;
-  right: calc(var(--circle) * -0.5 + 120px);
+  left: 50%;
+  right: auto;
   translate: 0 -50%;
   width: var(--circle);
   height: var(--circle);
@@ -1591,6 +1615,7 @@ footer p {
   }
 
   .genre-text {
+    width: 100%;
     max-width: 100%;
   }
 
@@ -1665,8 +1690,38 @@ footer p {
     margin-inline: auto;
   }
 
+  /* 手机端衬字：标题普遍在左，所以统一放右侧 5%，
+     电脑版横向的衬字在这里也改回竖排翻转 */
   .decor {
+    display: block;
+    left: auto;
+    right: 5%;
+    bottom: 5vh;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    z-index: -1;
+  }
+
+  /* 有背景色的板块需要成为层叠上下文，
+     负层级的衬字才不会被板块背景盖住 */
+  .snap-section {
+    isolation: isolate;
+  }
+
+  /* 手机端简介：原来的衬字隐藏，改用贴在图片右缘的那一个，
+     一部分藏在图片后面，底边比图片底边高 5% 图片高度 */
+  #profile > .decor {
     display: none;
+  }
+
+  .profile-img-box .decor-profile-img {
+    display: block;
+    left: -50px;
+    right: auto;
+    bottom: 5%;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    z-index: -1;
   }
 
   .genre-text {
