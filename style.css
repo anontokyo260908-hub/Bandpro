@@ -818,15 +818,20 @@ h2 {
   z-index: 4;
 }
 
+/* 专辑列表：纵向时间轴（从上到下按发行时间从旧到新） */
 .album-carousel {
   display: flex;
-  align-items: flex-start;
-  gap: 2.5rem;
-  margin-top: 8vh;
-  padding-block: 2rem;
-  overflow-x: auto;
-  overflow-y: hidden;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 2vh;
+  padding-block: 1rem 2vh;
+  padding-left: 1.4rem;
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .album-carousel::-webkit-scrollbar {
@@ -834,18 +839,52 @@ h2 {
 }
 
 .album-item {
-  flex: 0 0 var(--album);
-  height: var(--album);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.4rem);
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  padding: 1.7vh 0 1.7vh 2.4rem;
+  border-left: 2px solid #e5e5e5;
 }
 
-.album-item:nth-child(even) {
-  margin-top: 4vh;
+/* 时间轴上的圆点 */
+.album-item::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background-color: #000000;
+}
+
+.album-date {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  font-weight: 900;
+  font-size: clamp(0.85rem, 1.05vw, 1.1rem);
+  letter-spacing: 0.02em;
+  color: #9a9a9a;
 }
 
 .album-item .album-link {
   display: block;
-  width: 100%;
-  height: 100%;
+  flex: 0 0 auto;
+  order: 2;
+  width: clamp(64px, 11vh, 118px);
+  height: clamp(64px, 11vh, 118px);
+}
+
+.album-name {
+  order: 3;
+  font-weight: 900;
+  font-size: clamp(1rem, 1.55vw, 1.4rem);
+  letter-spacing: 0.01em;
 }
 
 .album-item img {
@@ -857,8 +896,8 @@ h2 {
 }
 
 .album-item:hover img {
-  transform: translateY(-12px);
-  box-shadow: 0 14px 0 #fff500;
+  transform: translateY(-8px);
+  box-shadow: 12px 12px 0 #fff500;
 }
 
 /* ---------- 黑胶播放器 ---------- */
@@ -1996,31 +2035,18 @@ footer p {
      不加 scroll-snap：竖向逐张吸附会有一顿一顿的感觉，交给原生滚动更顺。
      滚到列表两端时允许继续带动整页，不会卡住 */
   .album-carousel {
-    flex: 1;
-    min-height: 0;
-    margin-top: 2vh;
     padding-block: 1rem;
-    flex-direction: column;
-    align-items: center;
-    overflow-x: hidden;
-    overflow-y: auto;
-    gap: 1.5rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    gap: 0;
   }
 
-  .album-carousel::-webkit-scrollbar {
-    display: none;
+  .album-date {
+    min-width: 5.4rem;
+    font-size: 0.8rem;
   }
 
 #genre .decor {
   bottom: 28vh;   /* 现在统一是 5vh */
 }
-
-  .album-item:nth-child(even) {
-    margin-top: 0;
-    margin-left: 16%;
-  }
 
   /* 轮播舞台要占满版心，按钮才能落在播放器外侧；
      播放器本身已由 .live-viewport 的 min(1100px, 100%, 100vh) 控制宽度 */
