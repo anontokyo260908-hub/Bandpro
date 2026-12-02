@@ -818,86 +818,165 @@ h2 {
   z-index: 4;
 }
 
-/* 专辑列表：纵向时间轴（从上到下按发行时间从旧到新） */
+/* 专辑区：桌面 = 左侧名字列表 + 右侧竖向唱片轮播；手机 = 时间轴 */
 .album-carousel {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: stretch;
   flex: 1 1 auto;
   min-height: 0;
   margin-top: 2vh;
   padding-block: 1rem 2vh;
-  padding-left: 1.4rem;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  padding-left: 15%;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  overflow: hidden;
 }
 
-.album-carousel::-webkit-scrollbar {
+/* 左：专辑名 + 日期 */
+.album-names {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.album-names::-webkit-scrollbar {
   display: none;
 }
 
-.album-item {
-  position: relative;
+.album-name-row {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.2vw, 2.4rem);
-  flex: 0 0 auto;
-  width: auto;
-  height: auto;
-  padding: 1.7vh 0 1.7vh 2.4rem;
-  border-left: 2px solid #e5e5e5;
+  gap: 1rem;
+  padding: 1.05vh 0;
+  border-bottom: 1px solid #ececec;
+  color: #000000;
+  text-decoration: none;
+}
+.album-name-row:visited {
+  color: #000000;
 }
 
-/* 时间轴上的圆点 */
-.album-item::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 50%;
-  width: 12px;
-  height: 12px;
-  margin-top: -6px;
-  border-radius: 50%;
-  background-color: #000000;
+.album-thumb {
+  display: none;
+}
+
+.album-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.album-name {
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  letter-spacing: 0.01em;
+  line-height: 1.15;
 }
 
 .album-date {
-  flex: 0 0 auto;
-  min-width: 7.5rem;
   font-weight: 900;
-  font-size: clamp(0.85rem, 1.05vw, 1.1rem);
+  font-size: clamp(0.78rem, 0.95vw, 0.95rem);
   letter-spacing: 0.02em;
   color: #9a9a9a;
 }
 
-.album-item .album-link {
-  display: block;
+/* 右：竖向唱片轮播（未选中灰色缩小，选中放大） */
+.album-picks {
+  flex: 0 0 clamp(160px, 24vw, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.album-picks::-webkit-scrollbar {
+  display: none;
+}
+
+.album-pick {
   flex: 0 0 auto;
-  order: 2;
-  width: clamp(64px, 11vh, 118px);
-  height: clamp(64px, 11vh, 118px);
+  display: block;
+  width: 76%;
+  aspect-ratio: 1;
+  margin: 1.8vh 0;
+  scroll-snap-align: center;
+  filter: grayscale(1);
+  opacity: 0.3;
+  transform: scale(0.55);
+  transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
 }
 
-.album-name {
-  order: 3;
-  font-weight: 900;
-  font-size: clamp(1rem, 1.55vw, 1.4rem);
-  letter-spacing: 0.01em;
-}
-
-.album-item img {
+.album-pick img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.album-item:hover img {
-  transform: translateY(-8px);
-  box-shadow: 12px 12px 0 #fff500;
+.album-pick:target {
+  filter: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 手机 / 平板：回到竖向时间轴，右侧轮播隐藏，封面放进每一行 */
+@media (max-width: 900px) {
+  .album-carousel {
+    flex-direction: column;
+    gap: 0;
+    padding-left: 15%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .album-picks {
+    display: none;
+  }
+
+  .album-name-row {
+    position: relative;
+    border-bottom: none;
+    border-left: 2px solid #e5e5e5;
+    padding: 2vh 0 2vh 2.4rem;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .album-name-row::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background-color: #000000;
+  }
+
+  .album-thumb {
+    display: block;
+    flex: 0 0 auto;
+    order: 2;
+    width: clamp(84px, 28vw, 132px);
+    height: clamp(84px, 28vw, 132px);
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .album-name-row .album-text {
+    order: 1;
+  }
 }
 
 /* ---------- 黑胶播放器 ---------- */
@@ -2040,8 +2119,16 @@ footer p {
   }
 
   .album-date {
-    min-width: 5.4rem;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .album-name {
+    font-size: 1rem;
+  }
+
+  .album-item .album-link {
+    width: clamp(84px, 28vw, 132px);
+    height: clamp(84px, 28vw, 132px);
   }
 
 #genre .decor {
