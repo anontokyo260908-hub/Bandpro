@@ -1834,6 +1834,12 @@ footer p {
     scrollbar-width: none;
   }
 
+  /* 就近吸附：信息流/列表在板块内滚到底之后，继续滚动可以带动整页
+     到下一个板块；强制吸附（mandatory）会把页面拉回来，导致「出不去」 */
+  html {
+    scroll-snap-type: y proximity;
+  }
+
   .snap-section::-webkit-scrollbar {
     display: none;
   }
