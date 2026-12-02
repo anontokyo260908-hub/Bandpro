@@ -1583,6 +1583,8 @@ h2 {
 
 .shows-outer {
   overflow: hidden;
+  /* 给海报的右下黄色阴影留空间（12px 阴影 + 余量），否则会被裁掉 */
+  padding-bottom: 20px;
 }
 
 .shows-outer::-webkit-scrollbar {
@@ -1622,9 +1624,10 @@ h2 {
   display: block;
   flex: 0 0 30vh;
   margin-right: 3rem;
-  padding: 12px;
-  background-color: #fff500;
-  transition: 0.3s ease;
+  padding: 0;
+  background-color: transparent;
+  box-shadow: 12px 12px 0 #fff500;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .shows-item:nth-child(even) {
@@ -1632,13 +1635,15 @@ h2 {
 }
 
 .shows-item img {
+  display: block;
   width: 100%;
   height: auto;
 }
 
+/* 悬停：图片往上浮，黄色阴影留在原位（和 Members 一样的处理） */
 .shows-item:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 12px 20px 0 #fff500;
 }
 
 /* 手机端：Gallery / Shows 改成双列瀑布流（小红书式信息流） */
@@ -1680,6 +1685,7 @@ h2 {
     border-radius: 10px;
     overflow: hidden;
     background-color: transparent;
+    box-shadow: none;
   }
 
   .gallery-item:nth-child(even),
