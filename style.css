@@ -516,6 +516,72 @@ h2 {
   }
 }
 
+/* 成员区左右切换按钮：和 Live 的圆形按钮同一套语言，
+   白底上改成深色描边；只在轮播模式出现 */
+.members-stage {
+  position: relative;
+  width: 100%;
+}
+
+.members-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 4.8vh, 52px);
+  height: clamp(38px, 4.8vh, 52px);
+  padding: 0;
+  border: 1.5px solid rgba(0, 0, 0, 0.28);
+  border-radius: 50%;
+  background-color: transparent;
+  color: #000000;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, transform 0.25s ease;
+}
+
+.members-stage.has-carousel .members-nav {
+  display: flex;
+}
+
+.members-nav--prev {
+  left: 0;
+}
+
+.members-nav--next {
+  right: 0;
+}
+
+.members-nav svg {
+  width: 44%;
+  height: 44%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.members-nav:hover,
+.members-nav:focus-visible {
+  background-color: #fff500;
+  border-color: #fff500;
+  color: #000000;
+  transform: translateY(-50%) scale(1.04);
+}
+
+.members-nav:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+.members-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
 .card-bg-yellow {
   position: absolute;
   top: 0;

@@ -221,6 +221,33 @@
         });
       }
 
+      // 纵向堆叠时，列表滚到尽头后继续滚，就翻到相邻板块。
+      // 否则整页吸附会把页面又拉回 Live 顶部，看起来像「卡住出不去」。
+      var liveViewport = liveSection.querySelector('.live-viewport');
+
+      var flipLiveSection = function (dir) {
+        var next = dir > 0
+          ? liveSection.nextElementSibling
+          : liveSection.previousElementSibling;
+        if (!next || !next.classList.contains('snap-section')) return false;
+        next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return true;
+      };
+
+      if (liveViewport) {
+        liveViewport.addEventListener('wheel', function (e) {
+          if (!liveSection.classList.contains('is-stacked')) return;
+
+          var max = liveViewport.scrollHeight - liveViewport.clientHeight;
+          var atBottom = liveViewport.scrollTop >= max - 2;
+          var atTop = liveViewport.scrollTop <= 2;
+
+          if ((e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop)) {
+            if (flipLiveSection(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
+          }
+        }, { passive: false });
+      }
+
       var liveRaf = null;
       var scheduleLiveMode = function () {
         if (liveRaf !== null) return;
@@ -249,6 +276,9 @@
     : null;
 
   if (membersWrap) {
+    var membersStage = membersSection.querySelector('.members-stage');
+    var membersPrev = document.getElementById('membersPrev');
+    var membersNext = document.getElementById('membersNext');
     var memberCards = Array.prototype.slice.call(
       membersWrap.querySelectorAll('.member-card')
     );
@@ -372,6 +402,9 @@
       }
 
       membersWrap.classList.toggle('is-carousel', plan.carousel);
+      if (membersStage) {
+        membersStage.classList.toggle('has-carousel', plan.carousel);
+      }
 
       if (plan.carousel) {
         layoutMembers();
@@ -394,8 +427,22 @@
       });
     });
 
-    membersWrap.addEventListener('mouseenter', stopMemberAuto);
-    membersWrap.addEventListener('mouseleave', startMemberAuto);
+    if (membersPrev) {
+      membersPrev.addEventListener('click', function () {
+        selectMember(memberIndex - 1);
+      });
+    }
+
+    if (membersNext) {
+      membersNext.addEventListener('click', function () {
+        selectMember(memberIndex + 1);
+      });
+    }
+
+    if (membersStage) {
+      membersStage.addEventListener('mouseenter', stopMemberAuto);
+      membersStage.addEventListener('mouseleave', startMemberAuto);
+    }
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
