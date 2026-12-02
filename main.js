@@ -404,6 +404,28 @@
       membersWrap.classList.toggle('is-carousel', plan.carousel);
       if (membersStage) {
         membersStage.classList.toggle('has-carousel', plan.carousel);
+
+        // 左右按钮会压到卡片上时，改放到卡片下方
+        var below = false;
+        if (plan.carousel && membersPrev && memberCards.length) {
+          var cardW = memberCards[0].offsetWidth || 0;
+          var navW = membersPrev.offsetWidth || 44;
+          // 最外侧那张卡的外沿 + 按钮半径 + 间距
+          var outer = cardW * 2.06 + navW / 2 + 8;
+          below = outer > membersStage.clientWidth / 2;
+        }
+
+        membersStage.classList.toggle('nav-below', below);
+
+        if (below) {
+          var gap =
+            membersSection.getBoundingClientRect().bottom -
+            membersStage.getBoundingClientRect().bottom;
+          membersStage.style.setProperty(
+            '--members-below-gap',
+            Math.max(0, gap).toFixed(1) + 'px'
+          );
+        }
       }
 
       if (plan.carousel) {

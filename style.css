@@ -524,19 +524,20 @@ h2 {
 }
 
 .members-nav {
+  --members-nav-size: clamp(38px, 4.8vh, 52px);
   position: absolute;
   top: 50%;
   z-index: 30;
   display: none;
   align-items: center;
   justify-content: center;
-  width: clamp(38px, 4.8vh, 52px);
-  height: clamp(38px, 4.8vh, 52px);
+  width: var(--members-nav-size);
+  height: var(--members-nav-size);
   padding: 0;
-  border: 1.5px solid rgba(0, 0, 0, 0.28);
+  border: 1.5px solid #000000;
   border-radius: 50%;
-  background-color: transparent;
-  color: #000000;
+  background-color: #000000;
+  color: #ffffff;
   cursor: pointer;
   transform: translateY(-50%);
   transition: background-color 0.25s ease, border-color 0.25s ease,
@@ -553,6 +554,32 @@ h2 {
 
 .members-nav--next {
   right: 0;
+}
+
+/* 宽度不够、按钮会压到卡片上时：
+   两个按钮移到卡片下方居中，垂直方向居中于「卡片底边」和「页面底边」之间 */
+.members-stage.nav-below .members-nav {
+  top: calc(100% + max(6px, (var(--members-below-gap, 0px) - 3.5vh) / 2));
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+
+.members-stage.nav-below .members-nav--prev {
+  margin-left: calc(-0.5 * var(--members-nav-size) - 8px);
+}
+
+.members-stage.nav-below .members-nav--next {
+  margin-left: calc(0.5 * var(--members-nav-size) + 8px);
+}
+
+.members-stage.nav-below .members-nav:hover,
+.members-stage.nav-below .members-nav:focus-visible {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.members-stage.nav-below .members-nav:active {
+  transform: translate(-50%, -50%) scale(0.95);
 }
 
 .members-nav svg {
@@ -615,8 +642,9 @@ h2 {
   transform: translate(-8px, 18px);
 }
 
-/* ---------- Genre ---------- */
-
+/* ---------- Genre ----------
+   桌面：文字在左，巨大的旋转圆盘在右侧出界（原来的版本）
+   手机（≤900px）：图片在上、文字在下，见媒体查询 */
 #genre {
   display: flex;
   flex-direction: column;
@@ -627,11 +655,11 @@ h2 {
 #genre h2 {
   width: fit-content;
   margin-bottom: 4vh;
+  z-index: 3;
 }
 
 .genre-inner {
-  position: relative;
-  z-index: 2;
+  position: static;
 }
 
 .genre-wrap {
@@ -643,6 +671,8 @@ h2 {
 
 .genre-text {
   max-width: 42%;
+  position: relative;
+  z-index: 3;
 }
 
 .genre-text p {
@@ -651,6 +681,7 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+/* 图片区：绝对定位铺满板块，圆盘从右侧出界 */
 .genre-visual {
   position: absolute;
   inset: 0;
@@ -1517,24 +1548,50 @@ footer p {
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 900px) {
-  .genre-visual {
-    position: static;
-    height: auto;
-    overflow: visible;
+  /* 手机端 Genre：图片在上并顶到左右 5% 边距，文字压在页面下方 5% */
+  #genre {
+    padding-block: 12vh 5vh;
+  }
+
+  .genre-inner {
     display: flex;
-    justify-content: center;
-    padding-block: 2vh 0;
-    z-index: auto;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .genre-visual {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 1;
+    min-height: 0;
+    margin: 0;
+    overflow: visible;
+    z-index: 1;
   }
 
   .genre-carousel {
-    --circle: min(88vw, 420px);
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     translate: none;
+    width: auto;
+    height: auto;
+  }
+
+  .genre-wrap {
+    display: block;
+    flex: 0 0 auto;
+    padding-left: 0;
+    margin-top: auto;
+    padding-top: 4vh;
+  }
+
+  .genre-text {
+    max-width: 100%;
   }
 
   /* 手机上板块内容略高于一屏时，在板块内部滚动，
