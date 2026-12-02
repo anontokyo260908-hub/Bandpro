@@ -2523,13 +2523,29 @@ footer p {
   }
 }
 
-/* ---------- Members：纯 CSS 轮播（radio 控制，点卡片或箭头切换） ---------- */
+/* ---------- Members：纯 CSS 三位置轮播（当前卡居中，左右各一张，其余隐藏） ---------- */
 .member-radio {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
   pointer-events: none;
+}
+
+.members-wrap {
+  position: relative;
+  height: calc(var(--member-h) + 7vh);
+  overflow: hidden;
+}
+
+.members-wrap .member-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: 0;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease;
 }
 
 .members-navs {
@@ -2565,178 +2581,178 @@ footer p {
   display: block;
 }
 
-@media (max-width: 1100px) {
-  .members-wrap {
-    height: calc(var(--member-h) + 7vh);
-    overflow: hidden;
-  }
-
-  .members-wrap .member-card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-top: 0;
-    cursor: pointer;
-    transform-origin: center center;
-    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.6s ease;
-  }
-
-  #member-1:checked ~ .members-wrap .member-card:nth-child(1) {
-    transform: translate(calc(-50% + 0%), -50%) scale(1);
-    filter: brightness(1);
-    z-index: 20;
-  }
-
-  #member-1:checked ~ .members-wrap .member-card:nth-child(2) {
-    transform: translate(calc(-50% + 105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-1:checked ~ .members-wrap .member-card:nth-child(3) {
-    transform: translate(calc(-50% + 195%), -50%) scale(0.62);
-    filter: brightness(0.66);
-    z-index: 18;
-  }
-
-  #member-1:checked ~ .members-wrap .member-card:nth-child(4) {
-    transform: translate(calc(-50% + 285%), -50%) scale(0.48);
-    filter: brightness(0.52);
-    z-index: 17;
-  }
-
-  #member-1:checked ~ .members-wrap .member-card:nth-child(5) {
-    transform: translate(calc(-50% + 375%), -50%) scale(0.36);
-    filter: brightness(0.4);
-    z-index: 16;
-  }
-
-  #member-2:checked ~ .members-wrap .member-card:nth-child(1) {
-    transform: translate(calc(-50% + -105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-2:checked ~ .members-wrap .member-card:nth-child(2) {
-    transform: translate(calc(-50% + 0%), -50%) scale(1);
-    filter: brightness(1);
-    z-index: 20;
-  }
-
-  #member-2:checked ~ .members-wrap .member-card:nth-child(3) {
-    transform: translate(calc(-50% + 105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-2:checked ~ .members-wrap .member-card:nth-child(4) {
-    transform: translate(calc(-50% + 195%), -50%) scale(0.62);
-    filter: brightness(0.66);
-    z-index: 18;
-  }
-
-  #member-2:checked ~ .members-wrap .member-card:nth-child(5) {
-    transform: translate(calc(-50% + 285%), -50%) scale(0.48);
-    filter: brightness(0.52);
-    z-index: 17;
-  }
-
-  #member-3:checked ~ .members-wrap .member-card:nth-child(1) {
-    transform: translate(calc(-50% + -195%), -50%) scale(0.62);
-    filter: brightness(0.66);
-    z-index: 18;
-  }
-
-  #member-3:checked ~ .members-wrap .member-card:nth-child(2) {
-    transform: translate(calc(-50% + -105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-3:checked ~ .members-wrap .member-card:nth-child(3) {
-    transform: translate(calc(-50% + 0%), -50%) scale(1);
-    filter: brightness(1);
-    z-index: 20;
-  }
-
-  #member-3:checked ~ .members-wrap .member-card:nth-child(4) {
-    transform: translate(calc(-50% + 105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-3:checked ~ .members-wrap .member-card:nth-child(5) {
-    transform: translate(calc(-50% + 195%), -50%) scale(0.62);
-    filter: brightness(0.66);
-    z-index: 18;
-  }
-
-  #member-4:checked ~ .members-wrap .member-card:nth-child(1) {
-    transform: translate(calc(-50% + -285%), -50%) scale(0.48);
-    filter: brightness(0.52);
-    z-index: 17;
-  }
-
-  #member-4:checked ~ .members-wrap .member-card:nth-child(2) {
-    transform: translate(calc(-50% + -195%), -50%) scale(0.62);
-    filter: brightness(0.66);
-    z-index: 18;
-  }
-
-  #member-4:checked ~ .members-wrap .member-card:nth-child(3) {
-    transform: translate(calc(-50% + -105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-4:checked ~ .members-wrap .member-card:nth-child(4) {
-    transform: translate(calc(-50% + 0%), -50%) scale(1);
-    filter: brightness(1);
-    z-index: 20;
-  }
-
-  #member-4:checked ~ .members-wrap .member-card:nth-child(5) {
-    transform: translate(calc(-50% + 105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-5:checked ~ .members-wrap .member-card:nth-child(1) {
-    transform: translate(calc(-50% + -375%), -50%) scale(0.36);
-    filter: brightness(0.4);
-    z-index: 16;
-  }
-
-  #member-5:checked ~ .members-wrap .member-card:nth-child(2) {
-    transform: translate(calc(-50% + -285%), -50%) scale(0.48);
-    filter: brightness(0.52);
-    z-index: 17;
-  }
-
-  #member-5:checked ~ .members-wrap .member-card:nth-child(3) {
-    transform: translate(calc(-50% + -195%), -50%) scale(0.62);
-    filter: brightness(0.66);
-    z-index: 18;
-  }
-
-  #member-5:checked ~ .members-wrap .member-card:nth-child(4) {
-    transform: translate(calc(-50% + -105%), -50%) scale(0.78);
-    filter: brightness(0.82);
-    z-index: 19;
-  }
-
-  #member-5:checked ~ .members-wrap .member-card:nth-child(5) {
-    transform: translate(calc(-50% + 0%), -50%) scale(1);
-    filter: brightness(1);
-    z-index: 20;
-  }
-
+#member-1:checked ~ .members-wrap .member-card:nth-child(1) {
+  transform: translate(calc(-50% + 0%), -50%) scale(1);
+  opacity: 1;
+  z-index: 20;
+  pointer-events: auto;
 }
 
-/* 宽屏是静态横排，不需要左右箭头 */
-@media (min-width: 1101px) {
-  .members-navs {
-    display: none;
-  }
+#member-1:checked ~ .members-wrap .member-card:nth-child(2) {
+  transform: translate(calc(-50% + 104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-1:checked ~ .members-wrap .member-card:nth-child(3) {
+  transform: translate(calc(-50% + 196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-1:checked ~ .members-wrap .member-card:nth-child(4) {
+  transform: translate(calc(-50% + -196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-1:checked ~ .members-wrap .member-card:nth-child(5) {
+  transform: translate(calc(-50% + -104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-2:checked ~ .members-wrap .member-card:nth-child(1) {
+  transform: translate(calc(-50% + -104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-2:checked ~ .members-wrap .member-card:nth-child(2) {
+  transform: translate(calc(-50% + 0%), -50%) scale(1);
+  opacity: 1;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+#member-2:checked ~ .members-wrap .member-card:nth-child(3) {
+  transform: translate(calc(-50% + 104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-2:checked ~ .members-wrap .member-card:nth-child(4) {
+  transform: translate(calc(-50% + 196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-2:checked ~ .members-wrap .member-card:nth-child(5) {
+  transform: translate(calc(-50% + -196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-3:checked ~ .members-wrap .member-card:nth-child(1) {
+  transform: translate(calc(-50% + -196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-3:checked ~ .members-wrap .member-card:nth-child(2) {
+  transform: translate(calc(-50% + -104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-3:checked ~ .members-wrap .member-card:nth-child(3) {
+  transform: translate(calc(-50% + 0%), -50%) scale(1);
+  opacity: 1;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+#member-3:checked ~ .members-wrap .member-card:nth-child(4) {
+  transform: translate(calc(-50% + 104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-3:checked ~ .members-wrap .member-card:nth-child(5) {
+  transform: translate(calc(-50% + 196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-4:checked ~ .members-wrap .member-card:nth-child(1) {
+  transform: translate(calc(-50% + 196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-4:checked ~ .members-wrap .member-card:nth-child(2) {
+  transform: translate(calc(-50% + -196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-4:checked ~ .members-wrap .member-card:nth-child(3) {
+  transform: translate(calc(-50% + -104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-4:checked ~ .members-wrap .member-card:nth-child(4) {
+  transform: translate(calc(-50% + 0%), -50%) scale(1);
+  opacity: 1;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+#member-4:checked ~ .members-wrap .member-card:nth-child(5) {
+  transform: translate(calc(-50% + 104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-5:checked ~ .members-wrap .member-card:nth-child(1) {
+  transform: translate(calc(-50% + 104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-5:checked ~ .members-wrap .member-card:nth-child(2) {
+  transform: translate(calc(-50% + 196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-5:checked ~ .members-wrap .member-card:nth-child(3) {
+  transform: translate(calc(-50% + -196%), -50%) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#member-5:checked ~ .members-wrap .member-card:nth-child(4) {
+  transform: translate(calc(-50% + -104%), -50%) scale(0.8);
+  opacity: 1;
+  z-index: 19;
+  pointer-events: auto;
+}
+
+#member-5:checked ~ .members-wrap .member-card:nth-child(5) {
+  transform: translate(calc(-50% + 0%), -50%) scale(1);
+  opacity: 1;
+  z-index: 20;
+  pointer-events: auto;
 }
 
