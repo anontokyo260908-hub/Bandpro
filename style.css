@@ -1580,7 +1580,7 @@ h2 {
   align-items: flex-start;
   gap: 0;
   width: max-content;
-  animation: marqueeX 30s linear infinite;
+  animation: marqueeX 60s linear infinite;
 }
 
 .gallery-outer:hover .gallery-wrap,
