@@ -969,6 +969,49 @@ h2 {
   transform: scale(1);
 }
 
+/* 专辑面板左右切换：黑底白箭头，距左右各 5%、垂直居中 */
+.album-nav {
+  position: absolute;
+  /* 与唱片圆心对齐：面板中心 + 上内边距的一半（唱片在内容区里垂直居中） */
+  top: calc(50% + max(8vh, 55px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 4.8vh, 52px);
+  height: clamp(38px, 4.8vh, 52px);
+  border-radius: 50%;
+  background-color: #000000;
+  color: #ffffff;
+  transform: translateY(-50%);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.album-nav--prev {
+  left: 5%;
+}
+
+.album-nav--next {
+  right: 5%;
+}
+
+.album-nav svg {
+  width: 44%;
+  height: 44%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.album-nav:hover,
+.album-nav:focus-visible {
+  background-color: #fff500;
+  color: #000000;
+  transform: translateY(-50%) scale(1.04);
+}
+
 /* 网易云外链播放器：固定在面板底部居中 */
 .net-player {
   position: absolute;
