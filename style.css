@@ -129,8 +129,8 @@ h2 {
   height: 8px;
   background-color: #fff500;
   z-index: -1;
-  transform: scaleX(0);
-  transition: transform 2s cubic-bezier(0.16, 0.84, 0.24, 1);
+  /* 降级：不支持滚动驱动动画时，线直接是长好的状态 */
+  transform: scaleX(1);
   will-change: transform;
 }
 
@@ -150,13 +150,23 @@ h2 {
   transform-origin: right center;
 }
 
-.title-line.is-inview::after {
-  transform: scaleX(1);
+/* 纯 CSS 滚动驱动：线随板块进入视口的进度从边缘长出来，不需要 JS */
+@supports (animation-timeline: view()) {
+  .title-line::after {
+    animation: titleLineGrow 2s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+
+@keyframes titleLineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .title-line::after {
-    transition: none;
+    animation: none;
     transform: scaleX(1);
   }
 }

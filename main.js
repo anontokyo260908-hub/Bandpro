@@ -600,28 +600,6 @@
     });
   }
 
-  /* ================= 标题衬线：进入板块时从边缘展开 ================= */
-
-  var titleLines = Array.prototype.slice.call(document.querySelectorAll('.title-line'));
-
-  if (titleLines.length) {
-    if ('IntersectionObserver' in window) {
-      var titleObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          entry.target.classList.toggle('is-inview', entry.isIntersecting);
-        });
-      }, { threshold: 0.55 });
-
-      titleLines.forEach(function (el) {
-        titleObserver.observe(el);
-      });
-    } else {
-      titleLines.forEach(function (el) {
-        el.classList.add('is-inview');
-      });
-    }
-  }
-
   /* ================= 吸附：按内容实际高度决定 ================= */
 
   var sections = Array.prototype.slice.call(document.querySelectorAll('.snap-section'));
