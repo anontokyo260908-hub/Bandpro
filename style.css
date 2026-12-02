@@ -808,14 +808,10 @@ h2 {
   margin-top: 4vh;
 }
 
-.album-item button {
+.album-item .album-link {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
 }
 
 .album-item img {
@@ -844,7 +840,8 @@ h2 {
   z-index: 3;
 }
 
-.record-player.is-open {
+/* 纯 CSS：有专辑面板被 :target 命中时，整个播放器出现 */
+#discography:has(.album-content:target) .record-player {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -911,7 +908,7 @@ h2 {
 
 .player-close:focus-visible,
 .player-play:focus-visible,
-.album-item button:focus-visible,
+.album-item .album-link:focus-visible,
 .record-disc:focus-visible {
   outline: 3px solid #fff500;
   outline-offset: 4px;
@@ -932,10 +929,27 @@ h2 {
   transform: scale(0.92);
 }
 
-.album-content.is-active {
+.album-content:target {
   opacity: 1;
   visibility: visible;
   transform: scale(1);
+}
+
+/* 网易云外链播放器：固定在面板底部居中 */
+.net-player {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5vh;
+  transform: translateX(-50%);
+  width: min(560px, 55vw);
+  z-index: 5;
+}
+
+.net-player iframe {
+  display: block;
+  width: 100%;
+  height: 66px;
+  border: 0;
 }
 
 .record-disc {
@@ -1657,6 +1671,10 @@ footer p {
     display: none;
   }
 
+#genre .decor {
+  bottom: 28vh;   /* 现在统一是 5vh */
+}
+
   .album-item:nth-child(even) {
     margin-top: 0;
     margin-left: 16%;
@@ -1759,6 +1777,12 @@ footer p {
     justify-content: center;
     gap: 1.5rem;
     padding-top: 16vh;
+    padding-bottom: 14vh;
+  }
+
+  .net-player {
+    width: min(90vw, 560px);
+    bottom: 2.5vh;
   }
 
   .record-disc {
