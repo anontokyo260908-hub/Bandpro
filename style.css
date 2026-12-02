@@ -2247,6 +2247,11 @@ footer p {
     display: none;
   }
 
+  /* 手机端面板是纵向布局，按钮居中放在列表两侧即可 */
+  .album-nav {
+    top: 50%;
+  }
+
   .album-content {
     flex-direction: column;
     justify-content: center;
