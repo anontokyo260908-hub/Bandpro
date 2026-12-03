@@ -702,7 +702,7 @@ h2 {
 #genre {
   display: flex;
   flex-direction: column;
-  padding-block: 12vh 6vh;
+  padding-block: 12vh 0;
   z-index: 0;
 }
 
@@ -714,13 +714,21 @@ h2 {
 
 .genre-inner {
   position: static;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .genre-wrap {
+  position: static;
+  flex: 1 1 auto;
   display: flex;
-  align-items: center;
-  flex: 1;
+  align-items: flex-start;
+  margin-top: -4vh;
+  padding-top: 10vh;
   padding-left: 5%;
+  z-index: 2;
 }
 
 .genre-text {
@@ -736,6 +744,10 @@ h2 {
   font-size: clamp(0.9rem, 1.3vw, 1.2rem);
   line-height: 1.5;
   letter-spacing: -0.01em;
+}
+
+.genre-text p + p {
+  margin-top: 1.2em;
 }
 
 /* 图片区：绝对定位铺满板块，圆盘从左缘 50% 处开始、向右出界 */
@@ -2197,6 +2209,8 @@ footer p {
   }
 
   .genre-wrap {
+    position: static;
+    inset: auto;
     display: block;
     flex: 0 0 auto;
     padding-left: 0;
@@ -2762,4 +2776,17 @@ footer p {
     pointer-events: auto;
   }
 
+}
+/* 电脑端：Genre 衬字改成横向、贴住圆盘左缘并压进去一点（手机端不变） */
+@media (min-width: 901px) {
+  #genre .decor {
+    writing-mode: horizontal-tb;
+    transform: none;
+    left: auto;
+    right: 38%;
+    top: auto;
+    bottom: 5%;
+    translate: none;
+    z-index: -1;
+  }
 }
